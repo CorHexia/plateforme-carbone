@@ -4,28 +4,30 @@
 
 <p align="center"><a href="README.md">Français</a> · <b>English</b></p>
 
-## Measure, reduce, report
+## Organize, track, report
 
 Plateforme Carbone supports agricultural organizations (co-operatives, producer groups, advisory services) in running their decarbonization programs.
 
-Every farm has its own record: its livestock, its inputs, its carbon footprint calculated with the IPCC method, and the practices it adopts to cut its emissions. Around the farms, the team follows its projects, partners, deliverables and documents. Each person sees exactly what they are allowed to see, and every change keeps its author.
+A program means dozens of farms, projects, partners, deadlines and proof to keep. Plateforme Carbone puts all of it in one place and shows, at any moment, where each thing stands: what is done, what is moving, what is waiting, what is late. Each person sees exactly what they are allowed to see, and every change keeps its author.
 
 <table>
   <tr>
     <td width="33%" valign="top">
-      <h3>🐄 Measure</h3>
-      The whole farm's carbon footprint (methane, nitrous oxide, CO₂) with the IPCC 2006 Tier 1 method. Every calculation is shown with its values, step by step.
+      <h3>🗂️ Organize</h3>
+      Producers, farms, projects, partners and documents: each has its own record, linked to the others, and is found in seconds.
     </td>
     <td width="33%" valign="top">
-      <h3>🌱 Reduce</h3>
-      Each farm's reduction practices, followed year after year, with the observed reductions and the incentives calculated, then confirmed.
+      <h3>🧭 Track</h3>
+      Where every farm and every project stands, at a glance: carbon assessments recorded year after year, practices adopted and their proof, deliverables, deadlines, delays.
     </td>
     <td width="33%" valign="top">
       <h3>🤝 Report</h3>
-      Projects and their partners, a portal for each partner, deliverables, documents and Excel exports: what a funder or a verifier asks for.
+      A portal for each partner, the history of every change, and Excel exports: what a funder or a verifier asks for.
     </td>
   </tr>
 </table>
+
+> **A tracking tool, not a calculator.** Carbon assessments are done with your advisors and your own tools; the platform records their results, year after year, and ties them to the farms, practices and projects they belong to. Its job: nothing gets lost, and the whole team knows where things stand.
 
 ## A look inside
 
@@ -53,12 +55,13 @@ Every farm has its own record: its livestock, its inputs, its carbon footprint c
 ## What's inside
 
 - **Producers and farms**: contacts, productions, livestock by year, inputs, moving a farm to another producer with its history.
-- **Emission estimates**: never edited, always replaced by a new one, with every formula shown.
+- **Program tracking**: for each farm, the reference assessment then the follow-up assessments, the practices adopted, their proof, the observed reductions and the incentives; and what is still to be received or verified.
 - **Projects**: partners, external parties (verifiers, laboratories…), enrolled farms, and a **partner portal** where each partner sees only their projects and the documents shared with them.
 - **Deliverables**: weighted steps, progress as a percentage, delays and blockers.
 - **Documents and photos**: versions, categories, links to a farm, a project or a partner.
 - The team's **calendar**, with two-way Outlook sync if the organization turns it on.
 - **Private notes**, a **Library** of references and links, **Excel exports** from saved templates.
+- **Indicative estimate**: on a farm's record, an order of magnitude of its emissions from livestock and inputs (IPCC 2006, Tier 1). A reference point that does not replace a carbon assessment.
 - **Full history**, quick search (Ctrl K), six themes including a dark one, French and English.
 - **Operator console**: a separate site for the first-run setup, accounts, security and updates.
 
@@ -209,9 +212,9 @@ With Supabase Cloud: `git pull`, then `./scripts/db-apply.sh`, then rebuild the 
 |---|---|
 | [docs/install/](docs/install/README.en.md) | install, update, back up, check (French and English) |
 | [docs/first-run.md](docs/first-run.md) | first-run setup, console, lost access |
-| [docs/architecture.md](docs/architecture.md) | the vocabulary, the records, how an estimate is calculated |
+| [docs/architecture.md](docs/architecture.md) | the vocabulary, the records, the indicative estimate in detail |
 | [docs/data-and-access.md](docs/data-and-access.md) · [docs/security.md](docs/security.md) | tables, roles and access; sign-in, sessions, console |
-| [docs/program.md](docs/program.md) | estimates, projects, practices, incentives |
+| [docs/program.md](docs/program.md) | projects, practices, incentives, indicative estimate |
 | [docs/development.md](docs/development.md) · [docs/interface.md](docs/interface.md) | working on the code; interface conventions |
 | [Deliverables](docs/deliverables.md) · [Exports](docs/exports.md) · [Library](docs/library.md) · [Notes](docs/notes.md) · [Outlook](docs/outlook-sync.md) | the modules |
 

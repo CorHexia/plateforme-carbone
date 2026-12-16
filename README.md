@@ -4,28 +4,30 @@
 
 <p align="center"><b>Français</b> · <a href="README.en.md">English</a></p>
 
-## Mesurer, réduire, rendre des comptes
+## Organiser, suivre, rendre des comptes
 
 Plateforme Carbone accompagne les organisations agricoles (coopératives, regroupements de producteurs, services-conseils) dans leurs programmes de décarbonation.
 
-Chaque ferme a sa fiche : son cheptel, ses intrants, son bilan carbone calculé selon la méthode du GIEC, et les pratiques qu'elle adopte pour réduire ses émissions. Autour des fermes, l'équipe suit ses projets, ses partenaires, ses livrables et ses documents. Chaque personne voit exactement ce qu'elle a le droit de voir, et chaque modification garde son auteur.
+Un programme, ce sont des dizaines de fermes, des projets, des partenaires, des échéances et des preuves à conserver. Plateforme Carbone range tout cela au même endroit et montre, à tout moment, où en est chaque chose : ce qui est fait, ce qui avance, ce qui attend, ce qui est en retard. Chaque personne voit exactement ce qu'elle a le droit de voir, et chaque modification garde son auteur.
 
 <table>
   <tr>
     <td width="33%" valign="top">
-      <h3>🐄 Mesurer</h3>
-      Le bilan carbone de toute la ferme (méthane, oxyde nitreux, CO₂) selon le GIEC 2006, niveau 1. Chaque calcul s'affiche avec ses valeurs, pas à pas.
+      <h3>🗂️ Organiser</h3>
+      Producteurs, fermes, projets, partenaires et documents : chaque chose a sa fiche, reliée aux autres, et se retrouve en quelques secondes.
     </td>
     <td width="33%" valign="top">
-      <h3>🌱 Réduire</h3>
-      Les pratiques de réduction de chaque ferme, suivies année après année, avec les réductions observées et les incitatifs calculés puis confirmés.
+      <h3>🧭 Suivre</h3>
+      Où en est chaque ferme et chaque projet, d'un coup d'œil : bilans carbone consignés année après année, pratiques adoptées et leurs preuves, livrables, échéances, retards.
     </td>
     <td width="33%" valign="top">
       <h3>🤝 Rendre des comptes</h3>
-      Les projets et leurs partenaires, un portail pour chacun d'eux, les livrables, les documents et les exports Excel : ce qu'un bailleur ou un vérificateur demande.
+      Un portail pour chaque partenaire, l'historique de chaque modification et des exports Excel : ce qu'un bailleur ou un vérificateur demande.
     </td>
   </tr>
 </table>
+
+> **Un outil de suivi, pas un calculateur.** Les bilans carbone se font avec vos conseillers et vos outils ; la plateforme en consigne les résultats, année après année, et les relie aux fermes, aux pratiques et aux projets. Son rôle : que rien ne se perde, et que toute l'équipe sache où elle en est.
 
 ## En images
 
@@ -53,12 +55,13 @@ Chaque ferme a sa fiche : son cheptel, ses intrants, son bilan carbone calculé 
 ## Ce qu'elle contient
 
 - **Producteurs et fermes** : contacts, productions, cheptel par année, intrants, transfert d'une ferme avec son historique.
-- **Estimations d'émissions** : jamais modifiées, toujours remplacées par une nouvelle, avec le détail de chaque formule.
+- **Suivi du programme** : pour chaque ferme, le bilan de référence puis les bilans de suivi, les pratiques adoptées, leurs preuves, les réductions observées et les incitatifs ; et ce qu'il reste à recevoir ou à vérifier.
 - **Projets** : partenaires, intervenants externes (vérificateurs, laboratoires…), fermes inscrites, et un **portail partenaire** où chacun ne voit que ses projets et les documents partagés avec lui.
 - **Livrables** : des étapes pondérées, l'avancement en pourcentage, les retards et les blocages.
 - **Documents et photos** : versions, catégories, liens vers une ferme, un projet ou un partenaire.
 - **Calendrier** d'équipe, avec la synchronisation Outlook dans les deux sens si l'organisation l'active.
 - **Notes privées**, **Bibliothèque** de références et de liens, **Exports Excel** à partir de modèles enregistrés.
+- **Estimation indicative** : sur la fiche d'une ferme, un ordre de grandeur des émissions à partir du cheptel et des intrants (GIEC 2006, niveau 1). Un repère, qui ne remplace pas un bilan carbone.
 - **Historique complet**, recherche rapide (Ctrl K), six thèmes dont un sombre, français et anglais.
 - **Console des opérateurs** : un site à part pour la première configuration, les comptes, la sécurité et les mises à jour.
 
@@ -209,9 +212,9 @@ Avec Supabase Cloud : `git pull`, puis `./scripts/db-apply.sh`, puis reconstruir
 |---|---|
 | [docs/install/](docs/install/) | installer, mettre à jour, sauvegarder, vérifier (français et anglais) |
 | [docs/first-run.md](docs/first-run.md) | première configuration, console, perte d'accès |
-| [docs/architecture.md](docs/architecture.md) | le vocabulaire, les fiches, le calcul d'une estimation |
+| [docs/architecture.md](docs/architecture.md) | le vocabulaire, les fiches, l'estimation indicative en détail |
 | [docs/data-and-access.md](docs/data-and-access.md) · [docs/security.md](docs/security.md) | tables, rôles et accès ; connexion, sessions, console |
-| [docs/program.md](docs/program.md) | estimations, projets, pratiques, incitatifs |
+| [docs/program.md](docs/program.md) | projets, pratiques, incitatifs, estimation indicative |
 | [docs/development.md](docs/development.md) · [docs/interface.md](docs/interface.md) | travailler sur le code ; conventions de l'interface |
 | [Livrables](docs/deliverables.md) · [Exports](docs/exports.md) · [Bibliothèque](docs/library.md) · [Notes](docs/notes.md) · [Outlook](docs/outlook-sync.md) | les modules |
 
