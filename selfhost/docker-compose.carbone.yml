@@ -1,0 +1,117 @@
+# Plateforme Carbone, as an overlay on Supabase's self-hosted Docker Compose
+# (github.com/supabase/supabase, folder docker/). It does four things:
+#
+#   1. adds the web container (selfhost/web): the platform, the operator console
+#      and the Supabase API behind three HTTPS addresses, and the e-mail templates;
+#   2. leaves out what the platform does not use (Realtime, Edge Functions, the
+#      pooler, and the dashboard unless asked for), and keeps the gateway, the database
+#      and the pooler off the network: only the web container is reachable from outside;
+#   3. gives Supabase Auth what the platform needs: second factor on, its e-mail
+#      templates and subjects;
+#   4. publishes the database on 127.0.0.1 only, for the migrations and backups.
+#
+# Put it to work from Supabase's project folder (see docs/install/):
+#   COMPOSE_FILE=docker-compose.yml:/opt/carbone/plateforme-carbone/selfhost/docker-compose.carbone.yml
+# and the settings of selfhost/env.example added to its .env. Compose 2.24 or
+# newer (the `!reset` tag).
+
+services:
+    # --- 1. The web container -------------------------------------------------------------------------
+    web:
+        image: plateforme-carbone-web
+        build:
+            context: ${CARBONE_DIR:?Set CARBONE_DIR in .env (see selfhost/env.example)}
+            dockerfile: selfhost/web/Dockerfile
+            args:
+                # What the pages are built with: the API's public address, the publishable key (which is
+                # meant to be in the page), where the console's password e-mails lead, and where the console is.
+                VITE_SUPABASE_URL: ${SUPABASE_PUBLIC_URL}
+                VITE_SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?Run utils/add-new-auth-keys.sh first (see docs/install/)}
+                VITE_PLATFORM_URL: ${SITE_URL}
+                # Where the platform's sign-in page sends people before the first-run setup.
+                VITE_CONSOLE_URL: ${WEB_SCHEME:-https://}${CONSOLE_DOMAIN}
+        restart: unless-stopped
+        depends_on:
+            api-gw:
+                condition: service_healthy
+        environment:
+            # WEB_SCHEME is empty (HTTPS, certificates by Let's Encrypt) or http:// (behind your own proxy).
+            PLATFORM_ADDRESS: ${WEB_SCHEME:-}${PLATFORM_DOMAIN:?Set PLATFORM_DOMAIN in .env (see selfhost/env.example)}
+            CONSOLE_ADDRESS: ${WEB_SCHEME:-}${CONSOLE_DOMAIN:?Set CONSOLE_DOMAIN in .env}
+            API_ADDRESS: ${WEB_SCHEME:-}${API_DOMAIN:?Set API_DOMAIN in .env}
+            ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+        ports:
+            - '${WEB_HTTP_PORT:-80}:80'
+            - '${WEB_HTTPS_PORT:-443}:443'
+            - '${WEB_HTTPS_PORT:-443}:443/udp'
+        volumes:
+            # The certificates: keep them between updates (Let's Encrypt limits how many it issues).
+            - web_data:/data
+            - web_config:/config
+            # The Supabase API of this server, behind its own address.
+            # A folder, not the file: an editor that replaces the file would leave the container on the old one.
+            - ${CARBONE_DIR}/selfhost/web/api:/etc/caddy/api:ro
+        healthcheck:
+            test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8081/health']
+            interval: 5s
+            timeout: 5s
+            retries: 10
+
+    # --- 2. What the platform does not use, and what stays inside --------------------------------------
+    # The platform reads and writes through Auth, PostgREST and Storage. Left out unless asked for:
+    #   docker compose --profile admin up -d       the dashboard (Studio and its helper), see docs/install/
+    #   docker compose --profile pooler up -d      the Supavisor connection pooler
+    # The Edge Functions service is for the optional Outlook sync only: docker-compose.outlook.yml turns it on.
+    realtime:
+        profiles: [unused]
+    functions:
+        profiles: [unused]
+    studio:
+        profiles: [admin]
+    meta:
+        profiles: [admin]
+    supavisor:
+        profiles: [pooler]
+        # Supabase publishes it on every address of the host, with the database password as its only guard.
+        ports: !reset []
+    api-gw:
+        # The web container reaches it over the Docker network. For people, only on this server's own address
+        # (127.0.0.1): the dashboard is reached through an SSH tunnel, never from the internet.
+        ports: !override
+            - '127.0.0.1:${API_GW_HTTP_PORT:-8000}:8000'
+
+    # --- 3. Supabase Auth ------------------------------------------------------------------------------
+    auth:
+        # The subjects of the e-mails (they hold `$` and `{{`, so they live in a file of their own).
+        env_file:
+            - ${CARBONE_DIR}/supabase/templates/subjects.env
+        depends_on:
+            web:
+                # Auth fetches its templates from the web container: not before it answers, or an invitation
+                # would go out in Supabase's default wording.
+                condition: service_healthy
+        environment:
+            # The second factor: the authenticator app (TOTP). Whether the platform asks for it is a setting of
+            # the platform (private.auth_settings), Auth only has to offer it.
+            GOTRUE_MFA_TOTP_ENROLL_ENABLED: 'true'
+            GOTRUE_MFA_TOTP_VERIFY_ENABLED: 'true'
+            GOTRUE_MFA_PHONE_ENROLL_ENABLED: 'false'
+            GOTRUE_MFA_PHONE_VERIFY_ENABLED: 'false'
+            # How long the link of a "choose a password" e-mail works: 24 hours (the e-mails say so).
+            GOTRUE_MAILER_OTP_EXP: '86400'
+            # Auth reads its e-mail templates by address, not from a file (its own rule).
+            GOTRUE_MAILER_TEMPLATES_RECOVERY: http://web:8081/recovery.html
+            GOTRUE_MAILER_TEMPLATES_INVITE: http://web:8081/invite.html
+            GOTRUE_MAILER_TEMPLATES_MAGIC_LINK: http://web:8081/magic_link.html
+            GOTRUE_MAILER_TEMPLATES_CONFIRMATION: http://web:8081/confirmation.html
+            GOTRUE_MAILER_TEMPLATES_EMAIL_CHANGE: http://web:8081/email_change.html
+            GOTRUE_MAILER_TEMPLATES_REAUTHENTICATION: http://web:8081/reauthentication.html
+
+    # --- 4. The database, for this server only ---------------------------------------------------------
+    db:
+        ports:
+            - '127.0.0.1:${DB_HOST_PORT:-5432}:${POSTGRES_PORT:-5432}'
+
+volumes:
+    web_data:
+    web_config:

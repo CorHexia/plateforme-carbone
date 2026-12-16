@@ -1,0 +1,25 @@
+# Optional: the Outlook calendar sync (docs/outlook-sync.md). It turns on Supabase's Edge Functions
+# service and gives it the platform's two functions, `outlook-connect` and `outlook-sync`, which
+# call Microsoft Graph from this server (login.microsoftonline.com, graph.microsoft.com: outbound
+# HTTPS, nothing comes in). Without this file the platform makes no call to Microsoft at all.
+#
+# Put it after docker-compose.carbone.yml in COMPOSE_FILE (see docs/install/) and set the five
+# OUTLOOK_* values in Supabase's .env (selfhost/env.example). Needs Compose 2.24 or newer.
+services:
+    functions:
+        # Left out by docker-compose.carbone.yml (profile "unused"); this puts it back.
+        profiles: !reset []
+        volumes:
+            # Nested inside Supabase's own ./volumes/functions (its `main` router stays). Read-only.
+            - ${CARBONE_DIR:?CARBONE_DIR is not set in .env}/supabase/functions/_shared:/home/deno/functions/_shared:ro
+            - ${CARBONE_DIR}/supabase/functions/outlook-connect:/home/deno/functions/outlook-connect:ro
+            - ${CARBONE_DIR}/supabase/functions/outlook-sync:/home/deno/functions/outlook-sync:ro
+        environment:
+            # The Microsoft Entra application of the client's own tenant (docs/outlook-sync.md).
+            OUTLOOK_TENANT_ID: ${OUTLOOK_TENANT_ID:?OUTLOOK_TENANT_ID is not set in .env}
+            OUTLOOK_CLIENT_ID: ${OUTLOOK_CLIENT_ID:?OUTLOOK_CLIENT_ID is not set in .env}
+            OUTLOOK_CLIENT_SECRET: ${OUTLOOK_CLIENT_SECRET:?OUTLOOK_CLIENT_SECRET is not set in .env}
+            # Encrypts the Microsoft tokens in the database. Keep it: a new key makes every link unreadable.
+            OUTLOOK_TOKEN_KEY: ${OUTLOOK_TOKEN_KEY:?OUTLOOK_TOKEN_KEY is not set in .env}
+            # Where Microsoft sends people back: the platform's address.
+            APP_URL: ${SITE_URL:?SITE_URL is not set in .env}

@@ -1,0 +1,79 @@
+{{- $en := eq (printf "%v" .Data.locale) "en" -}}{{- $kind := printf "%v" .Data.invitation -}}<!doctype html>
+<html lang="{{ if $en }}en{{ else }}fr{{ end }}" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Plateforme Carbone</title>
+<style>
+  body { margin: 0; padding: 0; }
+  a { color: #2f6b3a; }
+  @media (max-width: 620px) {
+    .pad { padding-left: 24px !important; padding-right: 24px !important; }
+    .headline { font-size: 25px !important; line-height: 32px !important; }
+    .outer { padding: 16px 8px 24px !important; }
+    .btn { padding-left: 22px !important; padding-right: 22px !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .page { background: #0f1711 !important; }
+    .card { background: #17221a !important; border-color: #2a3b2e !important; }
+    .text { color: #e8f0e9 !important; }
+    .muted { color: #a9b9ad !important; }
+    .faint { color: #8a9a8e !important; }
+    .rule { border-color: #2a3b2e !important; }
+    .step { background: #253a2b !important; color: #cfe6d4 !important; }
+    .link, .link a { color: #8fd3a1 !important; }
+    .code { background: #253a2b !important; color: #e8f0e9 !important; }
+  }
+</style>
+</head>
+<body class="page" style="margin:0;padding:0;background:#f3f6f1;-webkit-text-size-adjust:100%;">
+<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#f3f6f1;">{{ if $en }}The code that confirms it is you.{{ else }}Le code qui confirme que c’est bien vous.{{ end }}</div>
+<table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f6f1" style="background:#f3f6f1;">
+  <tr>
+    <td class="outer" align="center" style="padding:32px 12px 40px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+        <tr>
+          <td class="pad" bgcolor="#1f3b27" style="background:#1f3b27;background-image:linear-gradient(135deg, #16301e 0%, #2f6b3a 100%);border-radius:18px 18px 0 0;padding:28px 40px 38px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td valign="middle" style="padding-right:12px;"><img src="{{ .SiteURL }}/icons/icon-192.png" width="40" height="40" alt="" style="display:block;width:40px;height:40px;border:0;border-radius:10px;"></td>
+                <td valign="middle" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                  <div style="font-size:16px;line-height:20px;font-weight:700;color:#ffffff;letter-spacing:0.1px;">Plateforme Carbone</div>
+                  <div style="font-size:12.5px;line-height:17px;color:#bcd5c0;">{{ if $en }}Decarbonization service{{ else }}Service de décarbonation{{ end }}</div>
+                </td>
+              </tr>
+            </table>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:34px;">
+              <tr><td bgcolor="#b8652a" style="background:#b8652a;border-radius:999px;padding:5px 12px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:11px;line-height:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#ffffff;">{{ if $en }}Confirmation{{ else }}Confirmation{{ end }}</td></tr>
+            </table>
+            <h1 class="headline" style="margin:14px 0 0;font-family:Georgia, 'Times New Roman', Times, serif;font-size:30px;line-height:38px;font-weight:400;color:#ffffff;">{{ if $en }}Your confirmation code{{ else }}Votre code de confirmation{{ end }}</h1>
+          </td>
+        </tr>
+        <tr>
+          <td class="card pad" bgcolor="#ffffff" style="background:#ffffff;border:1px solid #dbe3d8;border-top:0;border-radius:0 0 18px 18px;padding:34px 40px 34px;">
+<p class="text" style="margin:0 0 18px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:26px;color:#17251b;">{{ if .Data.full_name }}{{ if $en }}Hello {{ .Data.full_name }},{{ else }}Bonjour {{ .Data.full_name }},{{ end }}{{ else }}{{ if $en }}Hello,{{ else }}Bonjour,{{ end }}{{ end }}</p>
+<p class="text" style="margin:0 0 18px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:26px;color:#17251b;">{{ if $en }}Enter this code in Plateforme Carbone to confirm it is you.{{ else }}Saisissez ce code dans la Plateforme Carbone pour confirmer que c’est bien vous.{{ end }}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px;"><tr><td class="code" bgcolor="#eef4ec" style="background:#eef4ec;border-radius:12px;padding:16px 26px;font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:30px;line-height:36px;font-weight:700;letter-spacing:6px;color:#17251b;">{{ .Token }}</td></tr></table>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 0;">
+  <tr>
+    <td width="3" bgcolor="#b8652a" style="background:#b8652a;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+    <td class="muted" style="padding:2px 0 2px 14px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:14px;line-height:22px;color:#4f5f53;">{{ if $en }}You did not ask for this? Change your password.{{ else }}Vous n’avez rien demandé ? Changez votre mot de passe.{{ end }}</td>
+  </tr>
+</table>
+          </td>
+        </tr>
+        <tr>
+          <td class="pad" style="padding:22px 40px 0;">
+            <p class="faint" style="margin:0 0 6px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12.5px;line-height:19px;color:#7b8a7e;">{{ if $en }}You are receiving this message because a confirmation was asked for {{ .Email }}.{{ else }}Vous recevez ce message parce qu’une confirmation a été demandée pour {{ .Email }}.{{ end }}</p>
+            <p class="faint" style="margin:0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12.5px;line-height:19px;color:#7b8a7e;">Plateforme Carbone · {{ if $en }}Decarbonization service{{ else }}Service de décarbonation{{ end }} · {{ if $en }}Automatic message, please do not reply.{{ else }}Message automatique, merci de ne pas y répondre.{{ end }}</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# The Supabase API of this server, behind its own address (API_ADDRESS, e.g. api.example.com).
+# Mounted into the web container by selfhost/docker-compose.carbone.yml (imported by the Caddyfile).
+# Supabase's gateway, for the services the platform uses: Auth, the database's
+# REST API, Storage and, only when the Outlook sync is on (docker-compose.outlook.yml),
+# the Edge Functions. Nothing else is reachable from outside: not the dashboard,
+# not the other services. Without the functions service, /functions/v1 answers an error.
+{$API_ADDRESS} {
+	@supabase path /auth/v1/* /rest/v1/* /storage/v1/* /functions/v1/*
+	handle @supabase {
+		reverse_proxy api-gw:8000
+	}
+	handle {
+		respond "Not found" 404
+	}
+	header Strict-Transport-Security "max-age=31536000"
+	header -Server
+}

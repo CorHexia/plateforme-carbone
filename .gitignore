@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.env
+.DS_Store
+*.log
+supabase/.temp
+# Workbooks kept in the project folder hold program data: never committed.
+/*.xlsx

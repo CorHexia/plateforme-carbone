@@ -1,0 +1,142 @@
+{{- $en := eq (printf "%v" .Data.locale) "en" -}}{{- $kind := printf "%v" .Data.invitation -}}<!doctype html>
+<html lang="{{ if $en }}en{{ else }}fr{{ end }}" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Plateforme Carbone</title>
+<style>
+  body { margin: 0; padding: 0; }
+  a { color: #2f6b3a; }
+  @media (max-width: 620px) {
+    .pad { padding-left: 24px !important; padding-right: 24px !important; }
+    .headline { font-size: 25px !important; line-height: 32px !important; }
+    .outer { padding: 16px 8px 24px !important; }
+    .btn { padding-left: 22px !important; padding-right: 22px !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .page { background: #0f1711 !important; }
+    .card { background: #17221a !important; border-color: #2a3b2e !important; }
+    .text { color: #e8f0e9 !important; }
+    .muted { color: #a9b9ad !important; }
+    .faint { color: #8a9a8e !important; }
+    .rule { border-color: #2a3b2e !important; }
+    .step { background: #253a2b !important; color: #cfe6d4 !important; }
+    .link, .link a { color: #8fd3a1 !important; }
+    .code { background: #253a2b !important; color: #e8f0e9 !important; }
+  }
+</style>
+</head>
+<body class="page" style="margin:0;padding:0;background:#f3f6f1;-webkit-text-size-adjust:100%;">
+<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#f3f6f1;">{{ if eq $kind "partner" }}{{ if $en }}Your access to the partner portal is ready: all that is left is choosing your password.{{ else }}Votre accès au portail partenaire est prêt : il ne reste qu’à choisir votre mot de passe.{{ end }}{{ else if eq $kind "team" }}{{ if $en }}Your access to Plateforme Carbone is ready: all that is left is choosing your password.{{ else }}Votre accès à la Plateforme Carbone est prêt : il ne reste qu’à choisir votre mot de passe.{{ end }}{{ else }}{{ if $en }}The link to choose a new password, valid for 24 hours.{{ else }}Le lien pour choisir un nouveau mot de passe, valable 24 heures.{{ end }}{{ end }}</div>
+<table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f6f1" style="background:#f3f6f1;">
+  <tr>
+    <td class="outer" align="center" style="padding:32px 12px 40px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+        <tr>
+          <td class="pad" bgcolor="#1f3b27" style="background:#1f3b27;background-image:linear-gradient(135deg, #16301e 0%, #2f6b3a 100%);border-radius:18px 18px 0 0;padding:28px 40px 38px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td valign="middle" style="padding-right:12px;"><img src="{{ .SiteURL }}/icons/icon-192.png" width="40" height="40" alt="" style="display:block;width:40px;height:40px;border:0;border-radius:10px;"></td>
+                <td valign="middle" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                  <div style="font-size:16px;line-height:20px;font-weight:700;color:#ffffff;letter-spacing:0.1px;">Plateforme Carbone</div>
+                  <div style="font-size:12.5px;line-height:17px;color:#bcd5c0;">{{ if $en }}Decarbonization service{{ else }}Service de décarbonation{{ end }}</div>
+                </td>
+              </tr>
+            </table>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:34px;">
+              <tr><td bgcolor="#b8652a" style="background:#b8652a;border-radius:999px;padding:5px 12px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:11px;line-height:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#ffffff;">{{ if eq $kind "partner" }}Invitation{{ else if eq $kind "team" }}Invitation{{ else }}{{ if $en }}Password{{ else }}Mot de passe{{ end }}{{ end }}</td></tr>
+            </table>
+            <h1 class="headline" style="margin:14px 0 0;font-family:Georgia, 'Times New Roman', Times, serif;font-size:30px;line-height:38px;font-weight:400;color:#ffffff;">{{ if eq $kind "partner" }}{{ if .Data.invited_by }}{{ if $en }}{{ .Data.invited_by }} invites you to follow {{ .Data.invited_for }}’s projects{{ else }}{{ .Data.invited_by }} vous invite à suivre les projets de {{ .Data.invited_for }}{{ end }}{{ else }}{{ if $en }}Follow {{ .Data.invited_for }}’s projects{{ else }}Suivez les projets de {{ .Data.invited_for }}{{ end }}{{ end }}{{ else if eq $kind "team" }}{{ if .Data.invited_by }}{{ if $en }}{{ .Data.invited_by }} invites you to join the {{ .Data.invited_to }} team{{ else }}{{ .Data.invited_by }} vous invite à rejoindre l’équipe de {{ .Data.invited_to }}{{ end }}{{ else }}{{ if $en }}Join the {{ .Data.invited_to }} team{{ else }}Rejoignez l’équipe de {{ .Data.invited_to }}{{ end }}{{ end }}{{ else }}{{ if $en }}Choose a new password{{ else }}Choisissez un nouveau mot de passe{{ end }}{{ end }}</h1>
+          </td>
+        </tr>
+        <tr>
+          <td class="card pad" bgcolor="#ffffff" style="background:#ffffff;border:1px solid #dbe3d8;border-top:0;border-radius:0 0 18px 18px;padding:34px 40px 34px;">
+<p class="text" style="margin:0 0 18px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:26px;color:#17251b;">{{ if .Data.full_name }}{{ if $en }}Hello {{ .Data.full_name }},{{ else }}Bonjour {{ .Data.full_name }},{{ end }}{{ else }}{{ if $en }}Hello,{{ else }}Bonjour,{{ end }}{{ end }}</p>
+{{ if eq $kind "partner" }}<p class="text" style="margin:0 0 18px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:26px;color:#17251b;">{{ if $en }}{{ .Data.invited_to }} is opening its partner portal to you on Plateforme Carbone. There you follow, read-only, the projects {{ .Data.invited_for }} takes part in: the enrolled farms, their reduction practices, the carbon assessments and the documents shared with you. All that is left is choosing your password.{{ else }}{{ .Data.invited_to }} vous ouvre son portail partenaire sur la Plateforme Carbone. Vous y suivez, en lecture seule, les projets auxquels {{ .Data.invited_for }} participe : les fermes inscrites, leurs pratiques de réduction, les bilans carbone et les documents partagés avec vous. Il ne vous reste qu’à choisir votre mot de passe.{{ end }}</p>{{ else if eq $kind "team" }}<p class="text" style="margin:0 0 18px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:26px;color:#17251b;">{{ if $en }}An account is waiting for you on Plateforme Carbone, where the team follows producers, their farms, carbon assessments and reduction practices. To get in, all that is left is choosing your password.{{ else }}Un compte vous attend sur la Plateforme Carbone, l’outil où l’équipe suit les producteurs, leurs fermes, les bilans carbone et les pratiques de réduction. Pour y entrer, il ne vous reste qu’à choisir votre mot de passe.{{ end }}</p>{{ else }}<p class="text" style="margin:0 0 18px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:26px;color:#17251b;">{{ if $en }}You asked to change the password of the account <strong>{{ .Email }}</strong>. The button below opens the page where you choose a new one.{{ else }}Vous avez demandé à changer le mot de passe du compte <strong>{{ .Email }}</strong>. Le bouton ci-dessous ouvre la page où vous en choisissez un nouveau.{{ end }}</p>{{ end }}
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px;">
+  <tr>
+    <td align="center" bgcolor="#2f6b3a" style="background:#2f6b3a;border-radius:12px;">
+      <a class="btn" href="{{ .RedirectTo }}#/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery" target="_blank" style="display:inline-block;padding:15px 30px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:20px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:12px;">{{ if eq $kind "partner" }}{{ if $en }}Choose my password{{ else }}Choisir mon mot de passe{{ end }}{{ else if eq $kind "team" }}{{ if $en }}Choose my password{{ else }}Choisir mon mot de passe{{ end }}{{ else }}{{ if $en }}Change my password{{ else }}Changer mon mot de passe{{ end }}{{ end }}&nbsp;&nbsp;&rarr;</a>
+    </td>
+  </tr>
+</table>
+<p class="muted" style="margin:0 0 26px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:14px;line-height:22px;color:#4f5f53;">{{ if $en }}This link is yours alone and works for 24&nbsp;hours. After that, press “Forgot password” on the sign-in page to get a new one.{{ else }}Ce lien est personnel et reste valable 24&nbsp;heures. Passé ce délai, cliquez sur «&nbsp;Mot de passe oublié&nbsp;» sur la page de connexion pour en recevoir un nouveau.{{ end }}</p>
+{{ if eq $kind "partner" }}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rule" style="border-top:1px solid #dbe3d8;font-size:0;line-height:0;height:1px;padding:0;">&nbsp;</td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 6px;">
+  <tr>
+    <td width="44" valign="top" style="padding:7px 0;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td class="step" align="center" width="30" height="30" bgcolor="#eef4ec" style="width:30px;height:30px;background:#eef4ec;border-radius:15px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:14px;line-height:30px;font-weight:700;color:#2f6b3a;">1</td>
+      </tr></table>
+    </td>
+    <td class="text" valign="top" style="padding:9px 0 7px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:15px;line-height:24px;color:#17251b;">{{ if $en }}Choose your password.{{ else }}Choisissez votre mot de passe.{{ end }}</td>
+  </tr>
+  <tr>
+    <td width="44" valign="top" style="padding:7px 0;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td class="step" align="center" width="30" height="30" bgcolor="#eef4ec" style="width:30px;height:30px;background:#eef4ec;border-radius:15px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:14px;line-height:30px;font-weight:700;color:#2f6b3a;">2</td>
+      </tr></table>
+    </td>
+    <td class="text" valign="top" style="padding:9px 0 7px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:15px;line-height:24px;color:#17251b;">{{ if $en }}Sign in with your e-mail, <strong>{{ .Email }}</strong>.{{ else }}Connectez-vous avec votre courriel, <strong>{{ .Email }}</strong>.{{ end }}</td>
+  </tr>
+  <tr>
+    <td width="44" valign="top" style="padding:7px 0;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td class="step" align="center" width="30" height="30" bgcolor="#eef4ec" style="width:30px;height:30px;background:#eef4ec;border-radius:15px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:14px;line-height:30px;font-weight:700;color:#2f6b3a;">3</td>
+      </tr></table>
+    </td>
+    <td class="text" valign="top" style="padding:9px 0 7px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:15px;line-height:24px;color:#17251b;">{{ if $en }}Open {{ .Data.invited_for }}’s portal: projects, farms, carbon assessments and documents.{{ else }}Ouvrez le portail de {{ .Data.invited_for }} : projets, fermes, bilans carbone et documents.{{ end }}</td>
+  </tr>
+</table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rule" style="border-top:1px solid #dbe3d8;font-size:0;line-height:0;height:1px;padding:0;">&nbsp;</td></tr></table>{{ else if eq $kind "team" }}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rule" style="border-top:1px solid #dbe3d8;font-size:0;line-height:0;height:1px;padding:0;">&nbsp;</td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 6px;">
+  <tr>
+    <td width="44" valign="top" style="padding:7px 0;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td class="step" align="center" width="30" height="30" bgcolor="#eef4ec" style="width:30px;height:30px;background:#eef4ec;border-radius:15px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:14px;line-height:30px;font-weight:700;color:#2f6b3a;">1</td>
+      </tr></table>
+    </td>
+    <td class="text" valign="top" style="padding:9px 0 7px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:15px;line-height:24px;color:#17251b;">{{ if $en }}Choose your password.{{ else }}Choisissez votre mot de passe.{{ end }}</td>
+  </tr>
+  <tr>
+    <td width="44" valign="top" style="padding:7px 0;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td class="step" align="center" width="30" height="30" bgcolor="#eef4ec" style="width:30px;height:30px;background:#eef4ec;border-radius:15px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:14px;line-height:30px;font-weight:700;color:#2f6b3a;">2</td>
+      </tr></table>
+    </td>
+    <td class="text" valign="top" style="padding:9px 0 7px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:15px;line-height:24px;color:#17251b;">{{ if $en }}Sign in with your e-mail, <strong>{{ .Email }}</strong>.{{ else }}Connectez-vous avec votre courriel, <strong>{{ .Email }}</strong>.{{ end }}</td>
+  </tr>
+  <tr>
+    <td width="44" valign="top" style="padding:7px 0;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td class="step" align="center" width="30" height="30" bgcolor="#eef4ec" style="width:30px;height:30px;background:#eef4ec;border-radius:15px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:14px;line-height:30px;font-weight:700;color:#2f6b3a;">3</td>
+      </tr></table>
+    </td>
+    <td class="text" valign="top" style="padding:9px 0 7px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:15px;line-height:24px;color:#17251b;">{{ if $en }}Find the team’s producers, farms and projects.{{ else }}Retrouvez les producteurs, les fermes et les projets de l’équipe.{{ end }}</td>
+  </tr>
+</table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rule" style="border-top:1px solid #dbe3d8;font-size:0;line-height:0;height:1px;padding:0;">&nbsp;</td></tr></table>{{ else }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 0;">
+  <tr>
+    <td width="3" bgcolor="#b8652a" style="background:#b8652a;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+    <td class="muted" style="padding:2px 0 2px 14px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:14px;line-height:22px;color:#4f5f53;">{{ if $en }}You did not ask for this? Ignore this message: your current password still works, and nobody got into your account.{{ else }}Vous n’avez rien demandé ? Ignorez ce message : votre mot de passe actuel reste valable, et personne n’est entré dans votre compte.{{ end }}</td>
+  </tr>
+</table>{{ end }}
+
+<p class="muted" style="margin:22px 0 6px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:13px;line-height:20px;color:#4f5f53;">{{ if $en }}The button does not open? Copy this address into your browser:{{ else }}Le bouton ne s’ouvre pas ? Copiez cette adresse dans votre navigateur&nbsp;:{{ end }}</p>
+<p class="link" style="margin:0;font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12px;line-height:18px;color:#2f6b3a;word-break:break-all;">{{ .RedirectTo }}#/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery</p>
+          </td>
+        </tr>
+        <tr>
+          <td class="pad" style="padding:22px 40px 0;">
+            <p class="faint" style="margin:0 0 6px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12.5px;line-height:19px;color:#7b8a7e;">{{ if eq $kind "partner" }}{{ if $en }}You are receiving this message because an access to the partner portal was created for {{ .Email }}. Not expecting it? Ignore it: without a password, the account stays closed.{{ else }}Vous recevez ce message parce qu’un accès au portail partenaire a été créé pour {{ .Email }}. Vous ne l’attendiez pas ? Ignorez-le : sans mot de passe, le compte reste fermé.{{ end }}{{ else if eq $kind "team" }}{{ if $en }}You are receiving this message because an access to Plateforme Carbone was created for {{ .Email }}. Not expecting it? Ignore it: without a password, the account stays closed.{{ else }}Vous recevez ce message parce qu’un accès à la Plateforme Carbone a été créé pour {{ .Email }}. Vous ne l’attendiez pas ? Ignorez-le : sans mot de passe, le compte reste fermé.{{ end }}{{ else }}{{ if $en }}You are receiving this message because a password change was asked for {{ .Email }}.{{ else }}Vous recevez ce message parce qu’un changement de mot de passe a été demandé pour {{ .Email }}.{{ end }}{{ end }}</p>
+            <p class="faint" style="margin:0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12.5px;line-height:19px;color:#7b8a7e;">Plateforme Carbone · {{ if $en }}Decarbonization service{{ else }}Service de décarbonation{{ end }} · {{ if $en }}Automatic message, please do not reply.{{ else }}Message automatique, merci de ne pas y répondre.{{ end }}</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

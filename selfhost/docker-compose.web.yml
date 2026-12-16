@@ -1,0 +1,42 @@
+# The web container alone, for a Supabase that runs elsewhere (Supabase Cloud, or
+# a Supabase of your own on another server): the platform and the operator console
+# behind two HTTPS addresses, nothing else. With Supabase on this same server, use
+# docker-compose.carbone.yml instead (docs/install/).
+#
+#     cp selfhost/env.web.example selfhost/.env     (then fill it in)
+#     docker compose -f selfhost/docker-compose.web.yml up -d --build
+
+name: plateforme-carbone-web
+
+services:
+    web:
+        image: plateforme-carbone-web
+        build:
+            context: ..
+            dockerfile: selfhost/web/Dockerfile
+            args:
+                VITE_SUPABASE_URL: ${SUPABASE_URL:?Set SUPABASE_URL in selfhost/.env (see selfhost/env.web.example)}
+                VITE_SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?Set SUPABASE_PUBLISHABLE_KEY in selfhost/.env}
+                VITE_PLATFORM_URL: ${WEB_SCHEME:-https://}${PLATFORM_DOMAIN}
+                VITE_CONSOLE_URL: ${WEB_SCHEME:-https://}${CONSOLE_DOMAIN}
+        restart: unless-stopped
+        environment:
+            PLATFORM_ADDRESS: ${WEB_SCHEME:-}${PLATFORM_DOMAIN:?Set PLATFORM_DOMAIN in selfhost/.env}
+            CONSOLE_ADDRESS: ${WEB_SCHEME:-}${CONSOLE_DOMAIN:?Set CONSOLE_DOMAIN in selfhost/.env}
+            ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in selfhost/.env}
+        ports:
+            - '${WEB_HTTP_PORT:-80}:80'
+            - '${WEB_HTTPS_PORT:-443}:443'
+            - '${WEB_HTTPS_PORT:-443}:443/udp'
+        volumes:
+            - web_data:/data
+            - web_config:/config
+        healthcheck:
+            test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8081/health']
+            interval: 5s
+            timeout: 5s
+            retries: 10
+
+volumes:
+    web_data:
+    web_config:

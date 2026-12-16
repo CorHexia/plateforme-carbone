@@ -1,0 +1,16 @@
+# Security headers of the operator console's site.
+#
+# Written to console/dist/security-headers.caddy by `pnpm console:build`, with
+# the Supabase address of the build filled in (see headers-platform.caddy).
+# Stricter than the platform's: no photo converter, no PDF frames, no referrer,
+# and no search engine may index it.
+header {
+    Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' %SUPABASE_ORIGIN% wss://%SUPABASE_HOST%; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "no-referrer"
+    Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security "max-age=31536000"
+    X-Robots-Tag "noindex, nofollow"
+    -Server
+}

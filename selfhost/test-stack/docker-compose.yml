@@ -1,0 +1,77 @@
+# A throwaway Supabase for the platform's SQL checks (supabase/tests): the
+# database, Auth and Storage, nothing else, with the same images as the
+# self-hosted Supabase release this version of the platform was tested on
+# (github.com/supabase/supabase, docker/docker-compose.yml). Auth and Storage
+# are only here to create the schemas the migrations and the tests rely on
+# (auth.users, auth.sessions, storage.objects…).
+#
+# Driven by scripts/test-stack.sh, which starts it, applies every migration,
+# runs the checks and removes it again, its data with it:
+#     ./scripts/test-stack.sh
+# It listens on 127.0.0.1 only, on a port of its own (TEST_DB_PORT, 55432), so it
+# can run on a machine that already has a Supabase on 5432. It has no connection
+# to your real data: its password and keys are made up and mean nothing anywhere else.
+#
+# When a new Supabase release changes the versions below, change them here too.
+
+name: plateforme-carbone-test
+
+services:
+    db:
+        image: supabase/postgres:17.6.1.136
+        restart: 'no'
+        ports:
+            - '127.0.0.1:${TEST_DB_PORT:-55432}:5432'
+        volumes:
+            - ./roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql:ro
+        healthcheck:
+            test: ['CMD', 'pg_isready', '-U', 'postgres', '-h', 'localhost']
+            interval: 3s
+            timeout: 5s
+            retries: 30
+        environment:
+            POSTGRES_HOST: /var/run/postgresql
+            POSTGRES_PASSWORD: test-only-password
+            POSTGRES_DB: postgres
+            JWT_EXP: '3600'
+        command: ['postgres', '-c', 'config_file=/etc/postgresql/postgresql.conf', '-c', 'log_min_messages=fatal']
+
+    auth:
+        image: supabase/gotrue:v2.199.0
+        restart: 'no'
+        depends_on:
+            db:
+                condition: service_healthy
+        environment:
+            GOTRUE_API_HOST: 0.0.0.0
+            GOTRUE_API_PORT: 9999
+            API_EXTERNAL_URL: http://localhost:9999
+            GOTRUE_DB_DRIVER: postgres
+            GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:test-only-password@db:5432/postgres
+            GOTRUE_SITE_URL: http://localhost:5180
+            GOTRUE_DISABLE_SIGNUP: 'true'
+            GOTRUE_JWT_SECRET: test-only-jwt-secret-with-at-least-32-characters
+            GOTRUE_JWT_EXP: 3600
+            GOTRUE_JWT_AUD: authenticated
+            GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+            GOTRUE_JWT_ADMIN_ROLES: service_role
+            GOTRUE_MAILER_AUTOCONFIRM: 'true'
+
+    storage:
+        image: supabase/storage-api:v1.98.7
+        restart: 'no'
+        depends_on:
+            db:
+                condition: service_healthy
+        environment:
+            ANON_KEY: not-used
+            SERVICE_KEY: not-used
+            AUTH_JWT_SECRET: test-only-jwt-secret-with-at-least-32-characters
+            DATABASE_URL: postgres://supabase_storage_admin:test-only-password@db:5432/postgres
+            STORAGE_BACKEND: file
+            FILE_STORAGE_BACKEND_PATH: /var/lib/storage
+            GLOBAL_S3_BUCKET: stub
+            TENANT_ID: stub
+            REGION: stub
+            FILE_SIZE_LIMIT: 52428800
+            ENABLE_IMAGE_TRANSFORMATION: 'false'

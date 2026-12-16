@@ -1,0 +1,19 @@
+# What the web container's build does not need (selfhost/web/Dockerfile).
+# Keeps secrets (.env files) and the heavy folders out of the build.
+.git
+.github
+node_modules
+dist
+console/dist
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.zip
+.DS_Store
+docs
+supabase/seed
+supabase/tests
+supabase/migrations
+scripts

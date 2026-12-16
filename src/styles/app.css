@@ -1,0 +1,65 @@
+/* Global styles: the two-tone icon family (src/icons). Its colours, like
+   every --app-* property, come from the active theme: theme.ts writes them on
+   :root from themes/palettes.ts (one pair per area: `a` draws the icon body
+   and contour, `hot` the single highlight detail inside it). */
+
+.app-nav-icon {
+    flex-shrink: 0;
+}
+.app-nav-icon .f {
+    fill: var(--nav-a);
+    fill-opacity: 0.17;
+    stroke: var(--nav-a);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+}
+.app-nav-icon .s {
+    fill: none;
+    stroke: var(--nav-a);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.app-nav-icon .hs {
+    fill: none;
+    stroke: var(--nav-h);
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.app-nav-icon .hf {
+    fill: var(--nav-h);
+    stroke: none;
+}
+.app-nav-icon .ht {
+    fill: var(--nav-h);
+    fill-opacity: 0.22;
+    stroke: var(--nav-h);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+}
+/* Cut-outs that must read against the icon beneath them, not the page. */
+.app-nav-icon .pf {
+    fill: var(--app-paper);
+    stroke: var(--nav-h);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+}
+.app-nav-icon .pd {
+    fill: var(--app-paper);
+    stroke: none;
+}
+
+/* Windows high contrast: let the system colours draw the icons. */
+@media (forced-colors: active) {
+    .app-nav-icon .f,
+    .app-nav-icon .s,
+    .app-nav-icon .ht,
+    .app-nav-icon .hs,
+    .app-nav-icon .pf {
+        stroke: CanvasText;
+    }
+    .app-nav-icon .hf {
+        fill: CanvasText;
+    }
+}

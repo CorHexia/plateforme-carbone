@@ -1,0 +1,52 @@
+Plateforme Carbone
+Copyright 2026 CorHexia
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes the third-party data and methods below.
+
+
+Municipalities (src/address/municipalities.json)
+------------------------------------------------
+
+The places the address fields suggest are built by scripts/municipalities.mjs
+from two open data sources. Of each place only its name, its province, its
+area (administrative region in Québec, census division elsewhere) and its
+population are kept; places nobody lives in are left out, and the two lists
+are merged into one.
+
+- Québec: Répertoire des municipalités du Québec, ministère des Affaires
+  municipales et de l'Habitation, published on Données Québec under the
+  Creative Commons Attribution 4.0 International licence (CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/).
+
+- Rest of Canada: adapted from Statistics Canada, table 98-10-0002-01,
+  2021 Census of Population, under the Statistics Canada Open Licence
+  (https://www.statcan.gc.ca/en/reference/licence). This does not
+  constitute an endorsement by Statistics Canada of this product.
+
+
+Emission factors and methods
+----------------------------
+
+The emissions engine (private.compute_farm_emissions, in supabase/migrations)
+and the formulas the app shows (src/estimates/formulas.ts) use the Tier 1
+methods and default emission factors of:
+
+  IPCC 2006, 2006 IPCC Guidelines for National Greenhouse Gas Inventories,
+  prepared by the National Greenhouse Gas Inventories Programme,
+  Eggleston H.S., Buendia L., Miwa K., Ngara T. and Tanabe K. (eds).
+  Published: IGES, Japan. Volume 2 (Energy) and Volume 4 (Agriculture,
+  Forestry and Other Land Use).
+
+The global warming potentials that turn CH4 and N2O into CO2e are those of
+the IPCC Fifth Assessment Report (AR5) and Sixth Assessment Report (AR6),
+Working Group I contributions:
+
+  IPCC 2013, Climate Change 2013: The Physical Science Basis. Contribution of
+  Working Group I to the Fifth Assessment Report of the Intergovernmental
+  Panel on Climate Change. Cambridge University Press.
+
+  IPCC 2021, Climate Change 2021: The Physical Science Basis. Contribution of
+  Working Group I to the Sixth Assessment Report of the Intergovernmental
+  Panel on Climate Change. Cambridge University Press.

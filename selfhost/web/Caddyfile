@@ -1,0 +1,78 @@
+# The web container of Plateforme Carbone: one Caddy that
+#   - serves the platform and the operator console (static builds, no server code),
+#   - with Supabase on the same server, puts its API behind a third address (api/api.caddy),
+#   - hands the e-mail templates to Supabase Auth, on the Docker network only.
+#
+# The security headers, the redirect for typed paths and the cache rules of the static
+# sites are here. The addresses come from the environment (see
+# selfhost/docker-compose.carbone.yml and selfhost/env.example):
+#   PLATFORM_ADDRESS, CONSOLE_ADDRESS, API_ADDRESS   e.g. carbone.example.com
+#   ACME_EMAIL                                       for the certificates
+# Written with "http://" in front, an address is served over plain HTTP, for a
+# server that sits behind a proxy of its own which holds the certificate.
+{
+	# Nothing needs Caddy's remote-control API.
+	admin off
+	email {$ACME_EMAIL}
+}
+
+# The security headers sit in the build (security-headers.caddy, written by
+# `pnpm build`): the policy names the Supabase address that build was made for.
+(site) {
+	root * {args[0]}
+	encode zstd gzip
+	import {args[0]}/security-headers.caddy
+
+	# Updates. index.html is checked again on every visit, so a new build shows
+	# up at once. Every other built file has a hash in its name that changes
+	# with its content, so browsers may keep those for a year.
+	@index path / /index.html
+	header @index Cache-Control "no-cache"
+	@hashed path_regexp -[A-Za-z0-9_-]{8}\.(js|css|json|svg|png|jpg|jpeg|webp|woff2?)$
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+	# The phone app's description (public/manifest.webmanifest).
+	@manifest path /manifest.webmanifest
+	header @manifest Content-Type "application/manifest+json"
+
+	# The app's pages live after "#/" (carbone.example.com/#/calendar), so the
+	# server only ever has to serve index.html. A typed address without the
+	# "#" (/calendar) is sent to the same page instead of a 404. Real files,
+	# the assets folder and anything with an extension are left alone, so a
+	# missing file still answers 404.
+	@typed {
+		not path /
+		not path /assets/* /.well-known/*
+		not path_regexp \.[a-zA-Z0-9]+$
+		not file
+	}
+	redir @typed /#{path} 302
+
+	file_server {
+		# Not for the public: the build's header rules.
+		hide security-headers.caddy
+	}
+}
+
+{$PLATFORM_ADDRESS} {
+	import site /srv/platform
+}
+
+{$CONSOLE_ADDRESS} {
+	import site /srv/console
+}
+
+# The e-mail templates, for Supabase Auth only: this port is not published, it
+# answers on the Docker network (http://web:8081/recovery.html…). They are the
+# supabase/templates files of this version of the platform, so a template and
+# the build that sends people to its link always go together.
+http://:8081 {
+	root * /srv/email-templates
+	respond /health 200
+	file_server
+}
+
+# The Supabase API behind its own address (api/api.caddy), only when Supabase runs on
+# this server: selfhost/docker-compose.carbone.yml mounts the folder here. With
+# Supabase Cloud the folder stays empty and the pages talk to Supabase directly.
+import /etc/caddy/api/*.caddy

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6b3a'/%3E%3Cpath d='M9 22c0-8 6-13 14-13 0 8-5 14-13 14l-1-1z' fill='%23fff'/%3E%3C/svg%3E" />
+        <title>Plateforme Carbone</title>
+        <meta name="description" content="Le bilan carbone de chaque ferme, ses pratiques de réduction, les projets et leurs partenaires, au même endroit." />
+        <meta name="theme-color" content="#1f3b27" />
+
+        <!--
+            The data is at Supabase, at another address. The browser opens its
+            connection there while the app's code loads, so the app's first
+            request (who is signed in) does not wait for it. The address is
+            written in by Vite, from VITE_SUPABASE_URL. "crossorigin" because
+            the app's requests carry no cookies: without it the browser would
+            open a connection that those requests cannot use.
+        -->
+        <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
+
+        <!--
+            On a phone, "Add to Home Screen" (Safari) or "Install" (Chrome) gives
+            the platform its own icon and opens it full screen, without the
+            browser's bars. The pages have their own back arrows.
+        -->
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Carbone" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+        <!--
+            Link previews (WhatsApp, iMessage, Slack, LinkedIn, X...). Their
+            robots read this file without running the app, so everything is
+            written out here. og:url and og:image need the site's full https
+            address, which only the organization running the platform knows:
+            add them here for a preview with a picture.
+        -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Plateforme Carbone" />
+        <meta property="og:locale" content="fr_CA" />
+        <meta property="og:locale:alternate" content="en_CA" />
+        <meta property="og:title" content="Plateforme Carbone · Décarbonation des fermes" />
+        <meta property="og:description" content="Le bilan carbone de chaque ferme, ses pratiques de réduction, les projets et leurs partenaires, au même endroit." />
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

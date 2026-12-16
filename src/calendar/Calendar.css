@@ -1,0 +1,585 @@
+/* =======================================================
+   react-big-calendar, themed
+   -------------------------------------------------------
+   The library ships a fixed light palette (#ddd grid lines, #eaf6ff today,
+   #e6e6e6 off-range), so every themed surface here re-states one of its
+   selectors with an extra `.rbc-calendar` in front: ours then wins on
+   specificity whichever stylesheet loads first. Event colours are set inline
+   by calendarEventStyle and are deliberately left alone.
+
+   Colours come from the MUI theme as --cal-* properties set on the
+   calendar card (.cal-root, see Calendar.tsx); the two surfaces are mixed
+   from them here.
+======================================================= */
+
+.cal-root {
+    --cal-surface: color-mix(in srgb, var(--cal-text) 3%, var(--cal-paper));
+    --cal-surface-sunken: color-mix(in srgb, var(--cal-text) 7%, var(--cal-paper));
+}
+
+.rbc-calendar {
+    flex: 1;
+    min-height: 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.rbc-time-view,
+.rbc-month-view,
+.rbc-agenda-view {
+    max-width: 100%;
+}
+
+.rbc-calendar.rbc-calendar {
+    color: var(--cal-text);
+}
+
+.rbc-calendar .rbc-month-view,
+.rbc-calendar .rbc-time-view,
+.rbc-calendar .rbc-agenda-view table.rbc-agenda-table {
+    background-color: var(--cal-paper);
+    border-color: var(--cal-divider);
+}
+
+/* Grid lines — one declaration per rbc rule that hardcodes #ddd. */
+.rbc-calendar .rbc-header,
+.rbc-calendar .rbc-timeslot-group,
+.rbc-calendar .rbc-time-header > .rbc-row:first-child,
+.rbc-calendar .rbc-time-header > .rbc-row.rbc-row-resource,
+.rbc-calendar .rbc-time-header-content > .rbc-row.rbc-row-resource {
+    border-bottom-color: var(--cal-divider);
+}
+
+.rbc-calendar .rbc-header + .rbc-header,
+.rbc-calendar .rbc-day-bg + .rbc-day-bg,
+.rbc-calendar .rbc-time-header-content,
+.rbc-calendar .rbc-time-content > * + * > *,
+.rbc-calendar .rbc-time-view .rbc-allday-cell + .rbc-allday-cell {
+    border-left-color: var(--cal-divider);
+}
+
+.rbc-calendar .rbc-time-header.rbc-overflowing,
+.rbc-calendar .rbc-time-view-resources .rbc-time-gutter,
+.rbc-calendar .rbc-time-view-resources .rbc-time-header-gutter {
+    border-right-color: var(--cal-divider);
+}
+
+/* Arabic: rbc swaps these to border-right / border-left, #ddd again. */
+.rbc-calendar.rbc-rtl .rbc-header + .rbc-header,
+.rbc-calendar.rbc-rtl .rbc-day-bg + .rbc-day-bg,
+.rbc-calendar.rbc-rtl .rbc-time-header-content,
+.rbc-calendar.rbc-rtl .rbc-time-content > * + * > * {
+    border-right-color: var(--cal-divider);
+}
+.rbc-calendar.rbc-rtl .rbc-time-header.rbc-overflowing {
+    border-left-color: var(--cal-divider);
+}
+
+.rbc-calendar .rbc-month-row + .rbc-month-row,
+.rbc-calendar .rbc-time-content {
+    border-top-color: var(--cal-divider);
+}
+
+/* Half-hour hairline: dashed and fainter than the hour line. The first slot
+   of each hour sits under the hour line itself, so it draws nothing. */
+.rbc-calendar .rbc-day-slot .rbc-time-slot {
+    border-top: 1px dashed var(--cal-surface-sunken);
+}
+.rbc-calendar .rbc-day-slot .rbc-timeslot-group > .rbc-time-slot:first-child {
+    border-top-color: transparent;
+}
+
+.rbc-calendar .rbc-off-range-bg {
+    background: var(--cal-surface);
+}
+.rbc-calendar .rbc-off-range {
+    color: var(--cal-text-disabled);
+}
+.rbc-calendar .rbc-today {
+    background-color: color-mix(in srgb, var(--cal-primary) 5%, transparent);
+}
+/* Under the cards (rbc puts it on top): drawn over an in-progress card it
+   reads as a strikethrough. */
+.rbc-calendar .rbc-current-time-indicator {
+    height: 2px;
+    z-index: 1;
+    background-color: var(--cal-error);
+}
+.rbc-calendar .rbc-current-time-indicator::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--cal-error);
+}
+.rbc-calendar.rbc-rtl .rbc-current-time-indicator::before {
+    left: auto;
+    right: -5px;
+}
+.rbc-calendar .rbc-selected-cell {
+    background-color: var(--cal-surface-sunken);
+}
+.rbc-calendar .rbc-slot-selection {
+    background-color: var(--cal-primary);
+    opacity: 0.35;
+}
+
+.rbc-calendar .rbc-show-more {
+    background-color: transparent;
+    color: var(--cal-primary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 1px 6px;
+}
+
+/* =======================================================
+   Agenda: rows as rounded bars in the event's colour, the date floating
+   uncoloured on the left.
+======================================================= */
+.rbc-agenda-view table.rbc-agenda-table {
+    border-collapse: separate !important;
+    border-spacing: 0 8px !important; /* the gap between rows */
+    border: none !important;
+}
+.rbc-agenda-view table.rbc-agenda-table tbody > tr > td {
+    padding: 12px 16px !important;
+    border-top: 1px solid var(--cal-divider) !important;
+    border-bottom: 1px solid var(--cal-divider) !important;
+    vertical-align: middle;
+}
+.rbc-agenda-view table.rbc-agenda-table tbody > tr > td.rbc-agenda-date-cell {
+    background-color: var(--cal-paper) !important;
+    color: var(--cal-text-secondary) !important;
+    border: none !important;
+    font-weight: 700;
+}
+.rbc-agenda-view table.rbc-agenda-table tbody > tr > td.rbc-agenda-time-cell {
+    border-radius: 12px 0 0 12px !important;
+    border-left: 1px solid var(--cal-divider) !important;
+    font-weight: 600;
+}
+.rbc-agenda-view table.rbc-agenda-table tbody > tr > td.rbc-agenda-event-cell {
+    border-radius: 0 12px 12px 0 !important;
+    border-right: 1px solid var(--cal-divider) !important;
+}
+.rbc-agenda-view table.rbc-agenda-table thead > tr > th {
+    border: none !important;
+    border-bottom: 2px solid var(--cal-divider) !important;
+    padding: 0 0 10px 16px !important;
+    color: var(--cal-text-disabled) !important;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-align: start;
+}
+.rbc-agenda-view table.rbc-agenda-table tbody > tr {
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04);
+}
+.rbc-agenda-view table.rbc-agenda-table tbody > tr:hover {
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+.rbc-agenda-view .rbc-agenda-content {
+    background: transparent !important;
+}
+
+/* Time gutter: RBC measures the body gutter and copies it as inline widths
+   onto the header gutter; pinning both keeps the day columns aligned. */
+.rbc-time-view .rbc-time-gutter,
+.rbc-time-view .rbc-time-header-gutter {
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    box-sizing: border-box;
+}
+
+/* =======================================================
+   Time grid: rounded frame, hour labels sitting on their line, day headers
+   as weekday + big number (CalendarDayHeader).
+======================================================= */
+.rbc-calendar .rbc-time-view,
+.rbc-calendar .rbc-month-view {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Hour labels: no gutter lines, the label is centred on its hour line. The
+   top padding keeps the first label from being clipped; the header above is
+   an open band (no grid lines) so the gap reads as part of it. */
+.rbc-calendar .rbc-time-content {
+    border-top: 0;
+    padding-top: 10px;
+}
+.rbc-calendar .rbc-time-header .rbc-time-header-content,
+.rbc-calendar .rbc-time-header .rbc-header + .rbc-header,
+.rbc-calendar .rbc-time-header .rbc-day-bg + .rbc-day-bg,
+.rbc-calendar .rbc-time-view .rbc-time-header.rbc-overflowing {
+    border-left-color: transparent;
+    border-right-color: transparent;
+}
+.rbc-calendar .rbc-time-content > .rbc-day-slot {
+    box-shadow: inset 0 1px 0 var(--cal-divider);
+}
+.rbc-calendar .rbc-time-gutter .rbc-timeslot-group {
+    border-bottom-color: transparent;
+}
+.rbc-calendar .rbc-time-gutter .rbc-label {
+    display: block;
+    padding: 0 10px;
+    transform: translateY(-50%);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--cal-text-secondary);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+}
+.rbc-calendar .rbc-time-slot.rbc-now {
+    font-weight: 500;
+}
+/* Header hairline that fades in once the grid scrolls under it (scroll-driven;
+   browsers without it just keep the open band). */
+@keyframes cal-header-divider {
+    from {
+        box-shadow: 0 1px 0 transparent;
+    }
+    to {
+        box-shadow: 0 1px 0 var(--cal-divider), 0 4px 8px -6px rgba(15, 23, 42, 0.25);
+    }
+}
+@supports (animation-timeline: --cal-y) {
+    .rbc-calendar .rbc-time-view {
+        timeline-scope: --cal-y;
+    }
+    .rbc-calendar .rbc-time-content {
+        scroll-timeline: --cal-y block;
+    }
+    .rbc-calendar .rbc-time-view .rbc-time-header {
+        position: relative;
+        z-index: 5;
+        animation: cal-header-divider linear both;
+        animation-timeline: --cal-y;
+        animation-range: 0 16px;
+    }
+}
+
+/* An hour is tall enough for a half-hour event to keep a line of text. */
+.rbc-calendar .rbc-time-view .rbc-timeslot-group {
+    min-height: 48px;
+}
+
+/* Now pill (NowGutter), only while today is on screen. */
+.rbc-calendar .rbc-time-gutter {
+    position: relative;
+}
+.cal-now-pill {
+    position: absolute;
+    inset-inline-end: 6px;
+    z-index: 4;
+    padding: 0 4px;
+    border-radius: 5px;
+    background-color: color-mix(in srgb, var(--cal-error) 12%, var(--cal-paper));
+    color: var(--cal-error);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 15px;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+.rbc-time-view:not(:has(.rbc-day-slot.rbc-today)) .cal-now-pill {
+    display: none;
+}
+
+/* Empty-slot hint (TimeSlotWithTime): "+ 09:30" where a click would create
+   an event. The events layer lets the pointer through to the slots; events
+   themselves still catch it. Mouse only — touch keeps long-press. */
+@media (hover: hover) {
+    .rbc-calendar .rbc-day-slot .rbc-events-container {
+        pointer-events: none;
+    }
+    .rbc-calendar .rbc-day-slot .rbc-event {
+        pointer-events: auto;
+    }
+    .rbc-calendar .rbc-day-slot .rbc-time-slot[data-time]:hover {
+        background-color: color-mix(in srgb, var(--cal-primary) 4%, transparent);
+        /* On the hover rule only: fades in on rest, leaves instantly */
+        transition: background-color 0.15s ease-out 0.12s;
+    }
+    /* Overlaid, never laid out: text in the slot would stretch it and shift
+       the whole column. */
+    .rbc-calendar .rbc-day-slot .rbc-time-slot[data-time] {
+        position: relative;
+    }
+    .rbc-calendar .rbc-day-slot .rbc-time-slot[data-time]:hover::after {
+        content: '+ ' attr(data-time);
+        position: absolute;
+        top: 0;
+        inset-inline-start: 0;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 12px;
+        color: color-mix(in srgb, var(--cal-primary) 55%, transparent);
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+        /* Only once the cursor rests: sweeping across the grid stays quiet */
+        animation: cal-hint-in 0.15s ease-out 0.12s both;
+    }
+}
+@keyframes cal-hint-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Day headers. rbc copies the day's class and inline style onto the header;
+   only the text changes there, never the background. */
+.rbc-calendar .rbc-time-header .rbc-header {
+    padding: 6px 0 8px;
+    border-bottom: 0;
+    background: transparent !important;
+    min-height: 0;
+}
+.rbc-calendar .rbc-header .rbc-button-link {
+    border-radius: 8px;
+}
+.cal-dh {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    line-height: 1;
+}
+.cal-dh-weekday {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cal-text-secondary);
+}
+.cal-dh-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--cal-text);
+    transition: background-color 0.15s ease;
+}
+.rbc-header .rbc-button-link:hover .cal-dh-num {
+    background-color: var(--cal-surface-sunken);
+}
+/* Letter-spacing breaks Arabic joining. */
+.rbc-rtl .cal-dh-weekday,
+.rbc-calendar.rbc-rtl .rbc-month-view .rbc-header {
+    letter-spacing: 0;
+    font-size: 12px;
+}
+/* rbc tags the RTL events container `rtl` but its CSS targets `.rbc-rtl`, so
+   the LTR margin-right stays and the column border is drawn twice. */
+.rbc-calendar .rbc-day-slot .rbc-events-container.rtl {
+    margin-right: 0;
+    margin-left: 10px;
+}
+.rbc-header.rbc-today .cal-dh-weekday {
+    color: var(--cal-primary);
+}
+.rbc-header.rbc-today .cal-dh-num,
+.rbc-header.rbc-today .rbc-button-link:hover .cal-dh-num {
+    background-color: var(--cal-primary);
+    color: var(--cal-paper);
+    font-weight: 600;
+}
+
+/* Event body (CalendarEvent). rbc's own time label goes when ours is there. */
+.rbc-calendar .rbc-event:has(.cal-ev) .rbc-event-label {
+    display: none;
+}
+.rbc-calendar .rbc-event {
+    font-size: 12px;
+    font-weight: 600;
+    text-align: start;
+}
+/* Column + wrap inside a card-high box: a line that doesn't fit whole wraps
+   into a second column off the card's edge instead of showing half. */
+.cal-ev {
+    display: flex;
+    flex-flow: column wrap;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+.cal-ev > span {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cal-ev-name {
+    font-size: 12.5px;
+    font-weight: 600;
+}
+.cal-ev-meta {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    opacity: 0.75;
+    font-variant-numeric: tabular-nums;
+}
+/* One line: when title + time don't fit, the time wraps out of sight and the
+   title keeps the whole row. */
+.cal-ev--line {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 6px;
+    height: 16px;
+    overflow: hidden;
+}
+.cal-ev--line > span {
+    width: auto;
+    line-height: 16px;
+}
+.cal-ev--line > .cal-ev-name {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+.cal-ev--line > .cal-ev-meta {
+    flex: none;
+}
+/* Day view's one-liner: "09:00 – 10:00 · Client". */
+.cal-ev--line > .cal-ev-meta + .cal-ev-meta::before {
+    content: '·';
+    margin-inline-end: 6px;
+}
+
+/* Arabic: the colour strip (first background layer, set inline) moves to
+   the reading edge. */
+.rbc-calendar.rbc-rtl .rbc-event {
+    background-position: 100% 0, 0 0 !important;
+    padding-left: 7px !important;
+    padding-right: 9px !important;
+}
+
+/* Hover: a light wash over the event, whatever its inline colour. */
+.rbc-calendar .rbc-month-view .rbc-event,
+.rbc-calendar .rbc-allday-cell .rbc-event {
+    position: relative;
+}
+.rbc-calendar .rbc-event::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--cal-text);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+}
+.rbc-calendar .rbc-event:hover::after {
+    opacity: 0.06;
+}
+
+/* All-day strip (deadlines): collapses when empty instead of reserving two
+   rows (its height: 100% used to squeeze the day header). */
+.rbc-calendar .rbc-time-view .rbc-time-header-cell {
+    flex-shrink: 0;
+}
+.rbc-calendar .rbc-time-view .rbc-allday-cell {
+    height: auto;
+    padding-bottom: 4px;
+}
+.rbc-calendar .rbc-time-view .rbc-allday-cell .rbc-row {
+    min-height: 0;
+}
+.rbc-calendar .rbc-time-header .rbc-day-bg.rbc-day-bg {
+    background: none;
+}
+
+/* Month view: small-caps weekday row, today's number in a dot. */
+.rbc-calendar .rbc-month-view .rbc-header {
+    padding: 8px 0;
+    border-bottom: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cal-text-secondary);
+}
+.rbc-calendar .rbc-month-view .rbc-date-cell {
+    padding: 4px 6px 2px;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+.rbc-calendar .rbc-month-view .rbc-date-cell > .rbc-button-link {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    border-radius: 12px;
+}
+.rbc-calendar .rbc-month-view .rbc-date-cell.rbc-now > .rbc-button-link {
+    background-color: var(--cal-primary);
+    color: var(--cal-paper);
+    font-weight: 600;
+}
+
+/* =======================================================
+   Phone (MUI xs, same breakpoint as useDevice's PHONE_MAX): narrow gutter,
+   readable day headers, agenda rows that wrap instead of widening the page.
+======================================================= */
+@media (max-width: 599.98px) {
+    .rbc-time-view .rbc-time-gutter,
+    .rbc-time-view .rbc-time-header-gutter {
+        width: 48px !important;
+        min-width: 48px !important;
+        max-width: 48px !important;
+    }
+    .rbc-calendar .rbc-time-gutter .rbc-label {
+        font-size: 11px;
+        padding: 0 4px;
+    }
+    .cal-now-pill {
+        inset-inline-end: 2px;
+        padding: 0 3px;
+    }
+    .cal-dh-num {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+    }
+    .rbc-agenda-view table.rbc-agenda-table {
+        table-layout: fixed;
+        width: 100%;
+    }
+    .rbc-agenda-view table.rbc-agenda-table tbody > tr > td {
+        padding: 8px 8px !important;
+        white-space: normal !important;
+        word-break: break-word;
+        font-size: 13px;
+    }
+    .rbc-agenda-view table.rbc-agenda-table thead > tr > th {
+        padding: 0 0 6px 8px !important;
+        font-size: 0.7rem;
+    }
+    .rbc-agenda-view .rbc-agenda-date-cell,
+    .rbc-agenda-view thead > tr > th:first-child {
+        width: 72px;
+    }
+    .rbc-agenda-view .rbc-agenda-time-cell,
+    .rbc-agenda-view thead > tr > th:nth-child(2) {
+        width: 92px;
+    }
+    .rbc-agenda-view .rbc-agenda-time-cell {
+        font-size: 12px;
+    }
+}

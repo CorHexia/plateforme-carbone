@@ -1,0 +1,15 @@
+# Only for trying the platform on a Mac with Docker Desktop (never on a server).
+# Docker Desktop's file sharing keeps no extended attributes, and Supabase's Storage refuses to
+# save a file there (the upload fails with a 500). This keeps the files in a Docker volume instead.
+# Add it at the end of COMPOSE_FILE. Backups and restores (scripts/backup.sh, scripts/restore.sh)
+# work as before: they go through the Storage container.
+services:
+    storage:
+        volumes: !override
+            - storage_data:/var/lib/storage
+    imgproxy:
+        volumes: !override
+            - storage_data:/var/lib/storage
+
+volumes:
+    storage_data:

@@ -1,0 +1,23 @@
+# Security headers of the platform's site.
+#
+# `pnpm build` copies this file to dist/security-headers.caddy with the address
+# of the Supabase project the build talks to (VITE_SUPABASE_URL) in place of the
+# two placeholders, so the policy always names that project and no other. The
+# Caddyfile imports the result (see selfhost/web/Caddyfile).
+#
+# The policy lets the page run only its own scripts and talk only to its
+# Supabase project (data, sign-in, files, PDF previews).
+# 'unsafe-eval' is there for one reason: the iPhone photo converter (heic2any)
+# builds its decoder with `new Function` in a worker. Without it, HEIC photos
+# could not be uploaded from Chrome or Firefox.
+# Styles are inline because MUI writes them at run time.
+header {
+    Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: %SUPABASE_ORIGIN%; connect-src 'self' %SUPABASE_ORIGIN% wss://%SUPABASE_HOST%; frame-src %SUPABASE_ORIGIN%; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    # Browsers remember to use HTTPS for a year (they ignore this over HTTP).
+    Strict-Transport-Security "max-age=31536000"
+    -Server
+}
