@@ -181,7 +181,7 @@ pnpm build              # dist/          → carbone.example.com
 pnpm console:build      # console/dist/  → console.example.com
 ```
 
-Chaque dossier contient un fichier `security-headers.caddy` : reprenez ses en-têtes (Content-Security-Policy, HSTS, X-Frame-Options…) dans la configuration de votre serveur, en HTTPS.
+Ces quatre réglages peuvent aussi aller dans un fichier `.env.local`, copié de [.env.example](.env.example). Chaque dossier contient un fichier `security-headers.caddy` : reprenez ses en-têtes (Content-Security-Policy, HSTS, X-Frame-Options…) dans la configuration de votre serveur, en HTTPS.
 
 ### Où l'héberger, au Canada
 

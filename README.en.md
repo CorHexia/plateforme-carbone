@@ -181,7 +181,7 @@ pnpm build              # dist/          → carbone.example.com
 pnpm console:build      # console/dist/  → console.example.com
 ```
 
-Each folder holds a `security-headers.caddy` file: carry its headers (Content-Security-Policy, HSTS, X-Frame-Options…) over to your server's configuration, over HTTPS.
+These four settings can also go in a `.env.local` file, copied from [.env.example](.env.example). Each folder holds a `security-headers.caddy` file: carry its headers (Content-Security-Policy, HSTS, X-Frame-Options…) over to your server's configuration, over HTTPS.
 
 ### Where to host it, in Canada
 
