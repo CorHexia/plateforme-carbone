@@ -71,7 +71,7 @@ Every farm has its own record: its livestock, its inputs, its carbon footprint c
 - ✅ **More than 350 automated access checks** that anyone can run.
 - 👀 **All the code is here**, and updates come through GitHub when the organization decides.
 
-The details: [docs/security.md](docs/security.md), [docs/data-and-access.md](docs/data-and-access.md), and [SECURITY.md](SECURITY.md) to report a vulnerability.
+The details: [docs/security.md](docs/security.md), [docs/data-and-access.md](docs/data-and-access.md), and [SECURITY.md](SECURITY.md): how it is protected and checked, and how to write to us if you think something deserves to be strengthened.
 
 ## Install
 
@@ -245,6 +245,6 @@ This is a summary, not legal advice: only the text of [LICENSE](LICENSE) is bind
 ## Contact
 
 A question, an installation to plan, hosting or an adaptation: **[contact@corhexia.com](mailto:contact@corhexia.com)**.
-To report a security vulnerability, follow [SECURITY.md](SECURITY.md) instead.
+For anything about security, see [SECURITY.md](SECURITY.md).
 
 <p align="center"><sub>Copyright 2026 CorHexia · Apache License 2.0</sub></p>

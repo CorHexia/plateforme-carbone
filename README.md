@@ -71,7 +71,7 @@ Chaque ferme a sa fiche : son cheptel, ses intrants, son bilan carbone calculé 
 - ✅ **Plus de 350 vérifications automatiques** des accès, que n'importe qui peut lancer.
 - 👀 **Tout le code est ici**, et les mises à jour passent par GitHub quand l'organisation le décide.
 
-Le détail : [docs/security.md](docs/security.md), [docs/data-and-access.md](docs/data-and-access.md), et [SECURITY.md](SECURITY.md) pour signaler une faille.
+Le détail : [docs/security.md](docs/security.md), [docs/data-and-access.md](docs/data-and-access.md), et [SECURITY.md](SECURITY.md) : comment elle est protégée et vérifiée, et comment nous écrire si vous pensez qu'un point mérite d'être renforcé.
 
 ## Installer
 
@@ -247,6 +247,6 @@ Ceci est un résumé, pas un avis juridique : seul le texte de [LICENSE](LICENSE
 ## Nous joindre
 
 Une question, une installation à faire, un hébergement ou une adaptation à prévoir : **[contact@corhexia.com](mailto:contact@corhexia.com)**.
-Pour signaler une faille de sécurité, suivez plutôt [SECURITY.md](SECURITY.md).
+Pour tout ce qui touche la sécurité, voyez [SECURITY.md](SECURITY.md).
 
 <p align="center"><sub>Copyright 2026 CorHexia · Apache License 2.0</sub></p>

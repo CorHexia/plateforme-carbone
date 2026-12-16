@@ -115,4 +115,4 @@ Logs: `docker compose logs <service> --since 1h`. Services: `web`, `api-gw`, `au
 - **Rotate** the database password or the keys with Supabase's own scripts (`utils/db-passwd.sh`, `utils/rotate-new-api-keys.sh`), then rebuild the web container, since the publishable key is built into the pages.
 - **Updates** of the operating system (`unattended-upgrades`) and of Docker are the organization's to apply; the images' versions are pinned by Supabase's release.
 - **Audit**: the application's history (`audit_log`) and the console's journal are in the database and in every backup.
-- **Reporting a weakness**: [../../SECURITY.md](../../SECURITY.md).
+- **Something to strengthen?** What protects the platform, how to check it, and how to write to us: [../../SECURITY.md](../../SECURITY.md).

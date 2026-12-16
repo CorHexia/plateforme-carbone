@@ -115,4 +115,4 @@ Journaux : `docker compose logs <service> --since 1h`. Services : `web`, `api-gw
 - **Faites la rotation** du mot de passe de la base de données ou des clés avec les scripts propres à Supabase (`utils/db-passwd.sh`, `utils/rotate-new-api-keys.sh`), puis reconstruisez le conteneur web, puisque la clé publiable est intégrée aux pages.
 - **Mises à jour** du système d'exploitation (`unattended-upgrades`) et de Docker : c'est à l'organisation de les appliquer; les versions des images sont fixées par la version de Supabase.
 - **Audit** : l'historique de l'application (`audit_log`) et le journal de la console se trouvent dans la base de données et dans chaque sauvegarde.
-- **Signaler une faille** : [../../SECURITY.md](../../SECURITY.md) (en anglais).
+- **Un point à renforcer ?** Ce qui protège la plateforme, comment le vérifier et comment nous écrire : [../../SECURITY.md](../../SECURITY.md) (en anglais).
