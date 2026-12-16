@@ -15,7 +15,7 @@ const appEn: AppMessages = {
         },
         login: {
             headline: 'Toward low-carbon farms',
-            body: 'Each farm’s carbon footprint, its reduction practices, the projects and their partners, and the history of every calculation, in one place.',
+            body: 'Each farm’s carbon footprint, its reduction practices, the projects and their partners, in one place.',
             method: 'Method: 2006 IPCC Guidelines',
             title: 'Sign in',
             restricted: 'For the %{organization} team and its partners only.',

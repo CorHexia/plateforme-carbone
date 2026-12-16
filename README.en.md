@@ -27,8 +27,6 @@ A program means dozens of farms, projects, partners, deadlines and proof to keep
   </tr>
 </table>
 
-> **A tracking tool, not a calculator.** Carbon assessments are done with your advisors and your own tools; the platform records their results, year after year, and ties them to the farms, practices and projects they belong to. Its job: nothing gets lost, and the whole team knows where things stand.
-
 ## A look inside
 
 <p align="center">
@@ -61,7 +59,7 @@ A program means dozens of farms, projects, partners, deadlines and proof to keep
 - **Documents and photos**: versions, categories, links to a farm, a project or a partner.
 - The team's **calendar**, with two-way Outlook sync if the organization turns it on.
 - **Private notes**, a **Library** of references and links, **Excel exports** from saved templates.
-- **Indicative estimate**: on a farm's record, an order of magnitude of its emissions from livestock and inputs (IPCC 2006, Tier 1). A reference point that does not replace a carbon assessment.
+- **Indicative estimate**: on a farm's record, an order of magnitude of its emissions from livestock and inputs (IPCC 2006, Tier 1).
 - **Full history**, quick search (Ctrl K), six themes including a dark one, French and English.
 - **Operator console**: a separate site for the first-run setup, accounts, security and updates.
 

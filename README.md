@@ -27,8 +27,6 @@ Un programme, ce sont des dizaines de fermes, des projets, des partenaires, des 
   </tr>
 </table>
 
-> **Un outil de suivi, pas un calculateur.** Les bilans carbone se font avec vos conseillers et vos outils ; la plateforme en consigne les résultats, année après année, et les relie aux fermes, aux pratiques et aux projets. Son rôle : que rien ne se perde, et que toute l'équipe sache où elle en est.
-
 ## En images
 
 <p align="center">
@@ -61,7 +59,7 @@ Un programme, ce sont des dizaines de fermes, des projets, des partenaires, des 
 - **Documents et photos** : versions, catégories, liens vers une ferme, un projet ou un partenaire.
 - **Calendrier** d'équipe, avec la synchronisation Outlook dans les deux sens si l'organisation l'active.
 - **Notes privées**, **Bibliothèque** de références et de liens, **Exports Excel** à partir de modèles enregistrés.
-- **Estimation indicative** : sur la fiche d'une ferme, un ordre de grandeur des émissions à partir du cheptel et des intrants (GIEC 2006, niveau 1). Un repère, qui ne remplace pas un bilan carbone.
+- **Estimation indicative** : sur la fiche d'une ferme, un ordre de grandeur des émissions à partir du cheptel et des intrants (GIEC 2006, niveau 1).
 - **Historique complet**, recherche rapide (Ctrl K), six thèmes dont un sombre, français et anglais.
 - **Console des opérateurs** : un site à part pour la première configuration, les comptes, la sécurité et les mises à jour.
 

@@ -16,7 +16,7 @@ export const appFr = {
         },
         login: {
             headline: 'Vers des fermes sobres en carbone',
-            body: 'Le bilan carbone de chaque ferme, ses pratiques de réduction, les projets et leurs partenaires, et l’historique de chaque calcul, au même endroit.',
+            body: 'Le bilan carbone de chaque ferme, ses pratiques de réduction, les projets et leurs partenaires, au même endroit.',
             method: 'Méthode : Lignes directrices 2006 du GIEC',
             title: 'Connexion',
             // The organization's name comes from the operator console.
