@@ -3,7 +3,7 @@ import LanguageIcon from '@mui/icons-material/Language';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
 import { DeleteButton, Show, TabbedShowLayout, useGetList, useRecordContext, useTranslate, type Identifier } from 'react-admin';
-import { COMPACT_SEL, heroStatsCompactSx } from '../compact/compactSx';
+import { COMPACT_SEL, heroRowSx, heroStatsSx, heroTextSx } from '../compact/compactSx';
 import { ShowTabs } from '../compact/SectionTiles';
 import { useCompact } from '../compact/useCompact';
 import { InlineEditSection } from '../common/InlineEditSection';
@@ -76,11 +76,16 @@ const ExternalPartyHero = () => {
                     <ExternalPartiesIcon size={120} />
                 </Box>
             </Box>
-            <Stack direction={{ xs: 'column', md: 'row' }} gap={{ xs: 1.25, md: 2.5 }} sx={{ px: { xs: 2, md: 3 }, pb: compact ? 2 : 2.5 }} alignItems={{ md: 'flex-end' }}>
+            <Stack
+                direction={{ xs: 'column', md: 'row' }}
+                gap={{ xs: 1.25, md: 2.5 }}
+                sx={{ px: { xs: 2, md: 3 }, pb: compact ? 2 : 2.5, ...heroRowSx }}
+                alignItems={{ md: 'flex-end' }}
+            >
                 <Box sx={{ mt: compact ? -5 : -7 }}>
                     <EditablePartnerLogo partner={party} size={compact ? 84 : 112} resource="external_parties" />
                 </Box>
-                <Box sx={{ flex: 1, minWidth: 0, pt: { md: 1.5 } }}>
+                <Box sx={{ ...heroTextSx, pt: { md: 1.5 } }}>
                     <Typography variant="h4" sx={{ fontWeight: 800, lineHeight: 1.15, wordBreak: 'break-word', [COMPACT_SEL]: { fontSize: 24 } }}>
                         {party.name}
                     </Typography>
@@ -118,7 +123,7 @@ const ExternalPartyHero = () => {
                         )}
                     </Stack>
                 </Box>
-                <Stack direction="row" gap={1} flexWrap="wrap" sx={{ [COMPACT_SEL]: heroStatsCompactSx }}>
+                <Stack direction="row" gap={1} flexWrap="wrap" sx={heroStatsSx}>
                     {verifier && <HeroStat label={translate('app.external_parties.projects_verified')} value={projects.length} />}
                     <HeroStat label={translate('app.tabs.documents')} value={documents ?? '–'} />
                 </Stack>

@@ -3,7 +3,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Alert, Box, Button, ButtonBase, Card, Link, Stack, Typography } from '@mui/material';
 import { LinearProgress, Title, useCanAccess, useGetIdentity, useGetList, useLocaleState, usePermissions, useTranslate, type RaRecord } from 'react-admin';
-import { COMPACT_SEL, heroStatsCompactSx } from '../compact/compactSx';
+import { COMPACT_SEL, heroRowSx, heroStatsSx, heroTextSx } from '../compact/compactSx';
 import { useCompact } from '../compact/useCompact';
 import type { EventType } from '../domain';
 import type { FarmPractice } from '../farmPractices/incentives';
@@ -98,8 +98,13 @@ const Hero = ({ summary, partners, own }: { summary: Summary; partners: number |
             <Box aria-hidden sx={{ position: 'absolute', right: 24, bottom: -8, fontSize: 92, opacity: 0.16, [COMPACT_SEL]: { right: 12, top: 4, bottom: 'auto', fontSize: 56 } }}>
                 🌾
             </Box>
-            <Stack direction={{ xs: 'column', md: 'row' }} gap={2} alignItems={{ md: 'flex-end' }} sx={{ position: 'relative', [COMPACT_SEL]: { gap: 1.5 } }}>
-                <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Stack
+                direction={{ xs: 'column', md: 'row' }}
+                gap={2}
+                alignItems={{ md: 'flex-end' }}
+                sx={{ position: 'relative', ...heroRowSx, [COMPACT_SEL]: { gap: 1.5 } }}
+            >
+                <Box sx={heroTextSx}>
                     <Typography variant="h5" sx={{ fontWeight: 800, [COMPACT_SEL]: { fontSize: 20, lineHeight: 1.3, pr: 6 } }}>
                         {translate('app.dashboard.hello', { name: String(identity?.fullName ?? '') })}
                     </Typography>
@@ -108,7 +113,7 @@ const Hero = ({ summary, partners, own }: { summary: Summary; partners: number |
                         {identity?.organizationName ? ` · ${identity.organizationName}` : ''}
                     </Typography>
                 </Box>
-                <Stack direction="row" gap={1} flexWrap="wrap" sx={{ [COMPACT_SEL]: heroStatsCompactSx }}>
+                <Stack direction="row" gap={1} flexWrap="wrap" sx={heroStatsSx}>
                     <HeroStat label={translate(own ? 'app.dashboard.own_producers' : 'app.dashboard.producers')} value={summary.producers_total} to="/producers" />
                     <HeroStat label={translate(own ? 'app.dashboard.own_farms' : 'app.dashboard.farms')} value={summary.farms_total} to="/farms" />
                     {partners !== undefined && <HeroStat label={translate('app.dashboard.partners')} value={partners} to="/partners" />}

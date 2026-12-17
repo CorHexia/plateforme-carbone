@@ -16,7 +16,7 @@ import {
     type RaRecord,
 } from 'react-admin';
 import { countryName } from '../address/countries';
-import { COMPACT_SEL, heroStatsCompactSx } from '../compact/compactSx';
+import { COMPACT_SEL, heroRowSx, heroStatsSx, heroTextSx } from '../compact/compactSx';
 import { ShowTabs } from '../compact/SectionTiles';
 import { useCompact } from '../compact/useCompact';
 import { StatusDot } from '../common/fields';
@@ -94,7 +94,17 @@ const HeroStat = ({ label, value, unit, help }: { label: string; value: string; 
         <Typography sx={{ fontSize: 21, fontWeight: 800, lineHeight: 1.25, whiteSpace: 'nowrap', [COMPACT_SEL]: { fontSize: 18 } }}>
             {value}
             {unit && (
-                <Box component="span" sx={{ fontSize: 12, fontWeight: 600, color: 'text.secondary', ml: 0.5 }}>
+                // A phone: three figures share the width, so the unit goes under its number (as on the farm's banner).
+                <Box
+                    component="span"
+                    sx={{
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: 'text.secondary',
+                        ml: 0.5,
+                        [COMPACT_SEL]: { display: 'block', ml: 0, fontSize: 11, lineHeight: 1.3, whiteSpace: 'normal' },
+                    }}
+                >
                     {unit}
                 </Box>
             )}
@@ -142,13 +152,13 @@ const ProducerHero = () => {
             <Stack
                 direction={{ xs: 'column', md: 'row' }}
                 gap={{ xs: 1.25, md: 2.5 }}
-                sx={{ px: { xs: 2, md: 3 }, pb: compact ? 2 : 2.5 }}
+                sx={{ px: { xs: 2, md: 3 }, pb: compact ? 2 : 2.5, ...heroRowSx }}
                 alignItems={{ md: 'flex-end' }}
             >
                 <Box sx={{ mt: compact ? -5 : -7 }}>
                     <EditableProducerAvatar producer={producer} size={compact ? 84 : 112} />
                 </Box>
-                <Box sx={{ flex: 1, minWidth: 0, pt: { md: 1.5 } }}>
+                <Box sx={{ ...heroTextSx, pt: { md: 1.5 } }}>
                     <Typography variant="h4" sx={{ fontWeight: 800, lineHeight: 1.15, wordBreak: 'break-word', [COMPACT_SEL]: { fontSize: 24 } }}>
                         {producer.display_name}
                     </Typography>
@@ -191,7 +201,7 @@ const ProducerHero = () => {
                         )}
                     </Stack>
                 </Box>
-                <Stack direction="row" gap={1} flexWrap="wrap" sx={{ [COMPACT_SEL]: heroStatsCompactSx }}>
+                <Stack direction="row" gap={1} flexWrap="wrap" sx={heroStatsSx}>
                     <HeroStat label={translate('app.tabs.farms')} value={formatNumber(farmCount, locale)} />
                     <HeroStat label={translate('app.tabs.documents')} value={formatNumber(documentCount, locale)} />
                     <HeroStat
@@ -428,15 +438,15 @@ export const ProducerShow = () => (
             <TabbedShowLayout.Tab label="app.tabs.farms" path="farms" icon={<FarmsIcon size={20} />} iconPosition="start">
                 <FarmCards />
             </TabbedShowLayout.Tab>
+            {/* The livrables about this producer and their farms (src/deliverables). */}
+            <TabbedShowLayout.Tab label="app.tabs.deliverables" path="deliverables" icon={<DeliverablesIcon size={20} />} iconPosition="start">
+                <RecordDeliverablesTab kind="producer" />
+            </TabbedShowLayout.Tab>
             <TabbedShowLayout.Tab label="app.tabs.projects" path="projects" icon={<ProjectsIcon size={20} />} iconPosition="start">
                 <ProducerProjectsPanel />
             </TabbedShowLayout.Tab>
             <TabbedShowLayout.Tab label="app.tabs.practices" path="practices" icon={<PracticesIcon size={20} />} iconPosition="start">
                 <ProducerPracticesPanel />
-            </TabbedShowLayout.Tab>
-            {/* The livrables about this producer and their farms (src/deliverables). */}
-            <TabbedShowLayout.Tab label="app.tabs.deliverables" path="deliverables" icon={<DeliverablesIcon size={20} />} iconPosition="start">
-                <RecordDeliverablesTab kind="producer" />
             </TabbedShowLayout.Tab>
             <TabbedShowLayout.Tab label="app.tabs.documents" path="documents" icon={<DocumentsIcon size={20} />} iconPosition="start">
                 <DocumentsTab of="producer" />

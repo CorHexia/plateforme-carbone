@@ -12,7 +12,7 @@ import {
 } from 'react-admin';
 import { Link } from 'react-router-dom';
 import { countryName } from '../address/countries';
-import { COMPACT_SEL, heroStatsCompactSx } from '../compact/compactSx';
+import { COMPACT_SEL, heroRowSx, heroStatsSx, heroTextSx } from '../compact/compactSx';
 import { ShowTabs } from '../compact/SectionTiles';
 import { useCompact } from '../compact/useCompact';
 import { InlineEditSection } from '../common/InlineEditSection';
@@ -141,8 +141,13 @@ const FarmHero = () => {
                         🏡
                     </Box>
                 )}
-                <Stack direction={{ xs: 'column', md: 'row' }} gap={2} sx={{ width: '100%', position: 'relative' }} alignItems={{ md: 'flex-end' }}>
-                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                <Stack
+                    direction={{ xs: 'column', md: 'row' }}
+                    gap={2}
+                    sx={{ width: '100%', position: 'relative', ...heroRowSx }}
+                    alignItems={{ md: 'flex-end' }}
+                >
+                    <Box sx={heroTextSx}>
                         <Typography variant="h4" sx={{ fontWeight: 800, textShadow: '0 2px 12px rgba(0,0,0,0.35)', [COMPACT_SEL]: { fontSize: 24, pr: 6 } }}>
                             {farm.name}
                         </Typography>
@@ -183,7 +188,7 @@ const FarmHero = () => {
                         </Stack>
                     </Box>
                     {followed && (
-                        <Stack direction="row" gap={1} flexWrap="wrap" className="farm-carbon" sx={{ [COMPACT_SEL]: heroStatsCompactSx }}>
+                        <Stack direction="row" gap={1} flexWrap="wrap" className="farm-carbon" sx={heroStatsSx}>
                             <Stat
                                 label={
                                     reference

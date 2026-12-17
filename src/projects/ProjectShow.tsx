@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Box, Card, Chip, Stack, Typography } from '@mui/material';
 import { DeleteButton, Show, TabbedShowLayout, useLocaleState, useRecordContext, useTranslate } from 'react-admin';
-import { COMPACT_SEL, heroStatsCompactSx } from '../compact/compactSx';
+import { COMPACT_SEL, heroRowSx, heroStatsSx, heroTextSx } from '../compact/compactSx';
 import { ShowTabs } from '../compact/SectionTiles';
 import { InlineEditSection } from '../common/InlineEditSection';
 import { whenUnreadable } from '../common/RecordMissing';
@@ -63,8 +63,8 @@ const ProjectHero = () => {
                 <Box aria-hidden sx={{ position: 'absolute', right: 24, top: 8, opacity: 0.16 }}>
                     <ProjectsIcon size={130} />
                 </Box>
-                <Stack direction={{ xs: 'column', md: 'row' }} gap={2} sx={{ position: 'relative' }} alignItems={{ md: 'flex-end' }}>
-                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                <Stack direction={{ xs: 'column', md: 'row' }} gap={2} sx={{ position: 'relative', ...heroRowSx }} alignItems={{ md: 'flex-end' }}>
+                    <Box sx={heroTextSx}>
                         <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
                             {project.code && <Chip label={project.code} size="small" sx={{ bgcolor: tint(tokens.paper, 92), fontWeight: 800 }} />}
                             <Box sx={{ '& .MuiChip-root': { bgcolor: tint(tokens.paper, 92) } }}>
@@ -81,7 +81,7 @@ const ProjectHero = () => {
                             {project.incentives_start_year ? ` · ${translate('app.projects.incentives_from', { year: project.incentives_start_year })}` : ''}
                         </Typography>
                     </Box>
-                    <Stack direction="row" gap={1} flexWrap="wrap" sx={{ [COMPACT_SEL]: heroStatsCompactSx }}>
+                    <Stack direction="row" gap={1} flexWrap="wrap" sx={heroStatsSx}>
                         <Stat label={translate('app.tabs.partners')} value={(project.partners ?? []).length} />
                         {/* The farms taking part; those that have withdrawn are said beside, and stay listed under "Fermes". */}
                         <Stat

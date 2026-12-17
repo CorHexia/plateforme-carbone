@@ -16,7 +16,7 @@ import {
 } from 'react-admin';
 import { useNavigate } from 'react-router-dom';
 import { countryName } from '../address/countries';
-import { COMPACT_SEL, heroStatsCompactSx } from '../compact/compactSx';
+import { COMPACT_SEL, heroRowSx, heroStatsSx, heroTextSx } from '../compact/compactSx';
 import { ShowTabs } from '../compact/SectionTiles';
 import { useCompact } from '../compact/useCompact';
 import { InlineEditSection } from '../common/InlineEditSection';
@@ -143,13 +143,13 @@ const PartnerHero = () => {
             <Stack
                 direction={{ xs: 'column', md: 'row' }}
                 gap={{ xs: 1.25, md: 2.5 }}
-                sx={{ px: { xs: 2, md: 3 }, pb: compact ? 2 : 2.5 }}
+                sx={{ px: { xs: 2, md: 3 }, pb: compact ? 2 : 2.5, ...heroRowSx }}
                 alignItems={{ md: 'flex-end' }}
             >
                 <Box sx={{ mt: compact ? -5 : -7 }}>
                     <EditablePartnerLogo partner={partner} size={compact ? 84 : 112} />
                 </Box>
-                <Box sx={{ flex: 1, minWidth: 0, pt: { md: 1.5 } }}>
+                <Box sx={{ ...heroTextSx, pt: { md: 1.5 } }}>
                     <Typography variant="h4" sx={{ fontWeight: 800, lineHeight: 1.15, wordBreak: 'break-word', [COMPACT_SEL]: { fontSize: 24 } }}>
                         {partner.name}
                     </Typography>
@@ -192,7 +192,7 @@ const PartnerHero = () => {
                         )}
                     </Stack>
                 </Box>
-                <Stack direction="row" gap={1} flexWrap="wrap" sx={{ [COMPACT_SEL]: heroStatsCompactSx }}>
+                <Stack direction="row" gap={1} flexWrap="wrap" sx={heroStatsSx}>
                     <HeroStat label={translate('app.tabs.projects')} value={projectIds.length} />
                     <HeroStat label={translate('app.tabs.producers')} value={producers.length} />
                 </Stack>
