@@ -15,7 +15,7 @@ How the database is laid out, who may read and write what, and how files are sto
 | `livestock_inventories` | Average head count per farm, year and IPCC category, with the manure management system |
 | `farm_inputs` | Per farm and year: synthetic and organic nitrogen, urea, limestone, dolomite, diesel, gasoline, propane |
 | `emission_factor_sets`, `emission_factors`, `gwp_sets` | Reference data with sources (IPCC 2006 Tier 1, AR5/AR6); the farm engine's factor book is `emission_factor_sets.factors` |
-| `emission_estimates` | Calculated results with every line and its numbers; never edited, a new one supersedes the old |
+| `emission_estimates` | A farm's results by year: typed in as they are, or calculated with every line and its numbers; never edited, a new one supersedes the old |
 | `documents`, `document_versions` | Files about a producer (optionally a farm, or one of its practices), a project, a partner, any of these together, or the organization alone: title, description, category, document date; every uploaded version of the file |
 | `calendar_events`, `calendar_event_members` | Team calendar: meetings, farm visits, data collection, training, time off; participants |
 | `notifications` | One user's notifications (assignments, invitations, new documents, welcome), written by triggers |
@@ -52,7 +52,7 @@ Rules that keep it that way:
 - New tables get no API access automatically: grant what the app needs, to `authenticated` only, in the migration that creates the table, and enable RLS there.
 - New functions: `revoke execute ... from public, anon` unless anonymous callers truly need them.
 - Policies call the `authz.*` helpers as `= any ((select authz.orgs_with('…'))::uuid[])`. The cast is required, and the `select` makes Postgres evaluate the call once per query.
-- Estimates are created only by `public.create_emission_estimate()`; there is no insert, update or delete grant on the table.
+- Estimates are created only by `public.create_entered_estimate()` (a result typed in) and `public.create_emission_estimate()` (a calculation), both for whoever may write the farm's data; there is no insert, update or delete grant on the table.
 - What a partner reaches is decided in two places that must agree: the `authz.partner_*` helpers (files, shared documents, co-partners' logos) and `privileged.partner_portal` (the portal's content, and the team's preview of it). Both show what is running: a cancelled project and a farm that withdrew from a project (`project_farms.status = 'withdrawn'`) leave the portal and its files, a completed project or enrollment stays, and a farm that left one project stays through another it is still in (`028_partner_running_scope.sql`).
 
 ## Documents

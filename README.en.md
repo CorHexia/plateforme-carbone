@@ -59,7 +59,7 @@ A program means dozens of farms, projects, partners, deadlines and proof to keep
 - **Documents and photos**: versions, categories, links to a farm, a project or a partner.
 - The team's **calendar**, with two-way Outlook sync if the organization turns it on.
 - **Private notes**, a **Library** of references and links, **Excel exports** from saved templates.
-- **Indicative estimate**: on a farm's record, an order of magnitude of its emissions from livestock and inputs (IPCC 2006, Tier 1).
+- **Estimates**: a result you already have, entered as it is, or an order of magnitude calculated from livestock and inputs (IPCC 2006, Tier 1).
 - **Full history**, quick search (Ctrl K), six themes including a dark one, French and English.
 - **Operator console**: a separate site for the first-run setup, accounts, security and updates.
 
@@ -210,9 +210,9 @@ With Supabase Cloud: `git pull`, then `./scripts/db-apply.sh`, then rebuild the 
 |---|---|
 | [docs/install/](docs/install/README.en.md) | install, update, back up, check (French and English) |
 | [docs/first-run.md](docs/first-run.md) | first-run setup, console, lost access |
-| [docs/architecture.md](docs/architecture.md) | the vocabulary, the records, the indicative estimate in detail |
+| [docs/architecture.md](docs/architecture.md) | the vocabulary, the records, estimates in detail |
 | [docs/data-and-access.md](docs/data-and-access.md) · [docs/security.md](docs/security.md) | tables, roles and access; sign-in, sessions, console |
-| [docs/program.md](docs/program.md) | projects, practices, incentives, indicative estimate |
+| [docs/program.md](docs/program.md) | projects, practices, incentives, estimates |
 | [docs/development.md](docs/development.md) · [docs/interface.md](docs/interface.md) | working on the code; interface conventions |
 | [Deliverables](docs/deliverables.md) · [Exports](docs/exports.md) · [Library](docs/library.md) · [Notes](docs/notes.md) · [Outlook](docs/outlook-sync.md) | the modules |
 

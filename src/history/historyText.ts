@@ -241,7 +241,9 @@ export const describeChange = (row: AuditRow, translate: Translate, locale: stri
             amount: performance.amount === null ? '' : formatMoney(performance.amount, locale, Number.isInteger(performance.amount) ? 0 : 2),
         });
     }
-    return translate(`app.history.sentence.${row.table_name}.${row.action}`, {
+    // An estimate typed in is said as such, not as calculated.
+    const action = row.table_name === 'emission_estimates' && row.action === 'insert' && row.new_data?.entry_mode === 'entered' ? 'entered' : row.action;
+    return translate(`app.history.sentence.${row.table_name}.${action}`, {
         name,
         _: `${translate(`app.history.action.${row.action}`)} · ${translate(`app.history.table.${row.table_name}`, { _: row.table_name })}`,
     });

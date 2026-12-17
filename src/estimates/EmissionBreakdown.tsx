@@ -336,6 +336,57 @@ export const EmissionLinesTable = ({ result }: { result: EmissionResult }) => {
     );
 };
 
+/** A typed-in result: its total, and each gas the person gave, as they gave them. Nothing is worked out from them. */
+export const EnteredResult = ({ co2eKg, gases, origin }: { co2eKg: number; gases: Record<Gas, number>; origin: string | null }) => {
+    const translate = useTranslate();
+    const [locale] = useLocaleState();
+    const given = GASES.filter((gas) => gases[gas] > 0);
+    return (
+        <Stack gap={1.5}>
+            <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'minmax(0, 1fr) minmax(0, 1fr)', xl: 'repeat(4, minmax(0, 1fr))' } }}>
+                <Box sx={{ p: 1.75, borderRadius: 3, color: '#fff', background: `linear-gradient(135deg, ${tokens.heroDeep}, ${tokens.heroMain})`, minWidth: 0 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 700, opacity: 0.9 }}>
+                        {translate('app.emissions.total')}
+                    </Typography>
+                    <Typography sx={{ fontSize: 28, fontWeight: 800, lineHeight: 1.15, mt: 0.5 }}>
+                        {formatTonnes(co2eKg, locale)}
+                        <Box component="span" sx={{ fontSize: 14, fontWeight: 600, ml: 0.75, opacity: 0.85 }}>
+                            {translate('app.units.t_co2e')}
+                        </Box>
+                    </Typography>
+                    <Typography variant="caption" component="p" noWrap sx={{ opacity: 0.85 }} title={origin ?? undefined}>
+                        {origin ?? translate('app.estimate.method.entered')}
+                    </Typography>
+                </Box>
+                {given.map((gas) => (
+                    <Box key={gas} sx={{ p: 1.75, borderRadius: 3, border: `1px solid ${tokens.divider}`, bgcolor: 'background.paper', minWidth: 0 }}>
+                        <Stack direction="row" alignItems="center" gap={1}>
+                            <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: GAS_COLORS[gas], flexShrink: 0 }} />
+                            <Typography variant="body2" sx={{ fontWeight: 800 }}>
+                                {gasLabel(gas)}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary" noWrap>
+                                {translate(`app.emissions.gas.${gas}`)}
+                            </Typography>
+                        </Stack>
+                        <Typography sx={{ fontSize: 22, fontWeight: 800, mt: 0.75, lineHeight: 1.2 }}>
+                            {formatNumber(gases[gas], locale, 1)}{' '}
+                            <Box component="span" sx={{ fontSize: 13, fontWeight: 600, color: 'text.secondary' }}>
+                                {translate('app.units.kg_year')}
+                            </Box>
+                        </Typography>
+                    </Box>
+                ))}
+            </Box>
+            {given.length === 0 && (
+                <Typography variant="body2" color="text.secondary">
+                    {translate('app.estimate.gases_missing')}
+                </Typography>
+            )}
+        </Stack>
+    );
+};
+
 /** Totals by gas, their share of CO2e, and every line with its formula. */
 export const EmissionBreakdown = ({ result }: { result: EmissionResult }) => (
     <Stack gap={2.5}>

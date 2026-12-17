@@ -4,7 +4,9 @@ The program's rules as built: the emission engine, partners, projects and incent
 
 ## Emission estimates
 
-Method 2 (`ipcc2006_tier1_farm`, the default) is the whole farm, IPCC 2006 Guidelines Tier 1, in `private.compute_farm_emissions()`:
+An estimate is typed in or calculated (`emission_estimates.entry_mode`, migration `20261216100000_entered_estimates`, `src/estimates/NewEstimateButton.tsx`). Typed in, it is a result the organization already has: a year and a total in tonnes of CO₂e, optionally each gas, where the figure comes from (`origin`) and a note, saved as given by `public.create_entered_estimate()` with no method, factor set or GWP set. Either way an estimate is never changed: the new one of a year replaces the previous one, which stays readable and is marked "Remplacée" in the list. The dialog opens on typing in, so a farm with nothing recorded is never a dead end; to calculate such a farm, its livestock and inputs are added on the spot from the same dialog. `supabase/tests/041_entered_estimates.sql` checks who may type one in and what is refused.
+
+The calculation: method 2 (`ipcc2006_tier1_farm`, the default) is the whole farm, IPCC 2006 Guidelines Tier 1, in `private.compute_farm_emissions()`:
 
 | Gas | Sources | Equations |
 |---|---|---|

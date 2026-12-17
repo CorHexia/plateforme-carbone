@@ -59,7 +59,7 @@ Un programme, ce sont des dizaines de fermes, des projets, des partenaires, des 
 - **Documents et photos** : versions, catégories, liens vers une ferme, un projet ou un partenaire.
 - **Calendrier** d'équipe, avec la synchronisation Outlook dans les deux sens si l'organisation l'active.
 - **Notes privées**, **Bibliothèque** de références et de liens, **Exports Excel** à partir de modèles enregistrés.
-- **Estimation indicative** : sur la fiche d'une ferme, un ordre de grandeur des émissions à partir du cheptel et des intrants (GIEC 2006, niveau 1).
+- **Estimations** : un résultat que vous avez déjà, saisi tel quel, ou un ordre de grandeur calculé à partir du cheptel et des intrants (GIEC 2006, niveau 1).
 - **Historique complet**, recherche rapide (Ctrl K), six thèmes dont un sombre, français et anglais.
 - **Console des opérateurs** : un site à part pour la première configuration, les comptes, la sécurité et les mises à jour.
 
@@ -210,9 +210,9 @@ Avec Supabase Cloud : `git pull`, puis `./scripts/db-apply.sh`, puis reconstruir
 |---|---|
 | [docs/install/](docs/install/) | installer, mettre à jour, sauvegarder, vérifier (français et anglais) |
 | [docs/first-run.md](docs/first-run.md) | première configuration, console, perte d'accès |
-| [docs/architecture.md](docs/architecture.md) | le vocabulaire, les fiches, l'estimation indicative en détail |
+| [docs/architecture.md](docs/architecture.md) | le vocabulaire, les fiches, les estimations en détail |
 | [docs/data-and-access.md](docs/data-and-access.md) · [docs/security.md](docs/security.md) | tables, rôles et accès ; connexion, sessions, console |
-| [docs/program.md](docs/program.md) | projets, pratiques, incitatifs, estimation indicative |
+| [docs/program.md](docs/program.md) | projets, pratiques, incitatifs, estimations |
 | [docs/development.md](docs/development.md) · [docs/interface.md](docs/interface.md) | travailler sur le code ; conventions de l'interface |
 | [Livrables](docs/deliverables.md) · [Exports](docs/exports.md) · [Bibliothèque](docs/library.md) · [Notes](docs/notes.md) · [Outlook](docs/outlook-sync.md) | les modules |
 

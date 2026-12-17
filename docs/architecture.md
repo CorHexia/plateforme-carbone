@@ -296,17 +296,19 @@ Admins and managers can open any partner's portal as its users see it (Partenair
 
 ### Emission estimate (`emission_estimates`, *Estimation*)
 
-The result for one farm and one year. Only the engine creates one, and nobody edits it: recalculating adds a new estimate that replaces the previous one.
+The result for one farm and one year, made one of two ways: **typed in** (a result the organization already has, saved as it is) or **calculated** by the engine. Nobody edits one: a new estimate for the same year replaces the previous one, whichever way each was made.
 
 | Field | Column | Notes |
 |---|---|---|
 | Farm and year | `farm_id`, `year` | |
-| Method | `method_code`, `method_version` | whole farm, IPCC 2006 Tier 1, version 2 |
-| Factor book | `factor_set_id` | which set of factors was used |
-| Warming factors | `gwp_set_code` | AR6 (default) or AR5 |
-| What went in | `inputs` | a copy of the climate, livestock and inputs it read |
-| Every line | `results` | each formula with its numbers, shown on hover (ƒx) |
-| Totals | `ch4_kg`, `n2o_kg`, `co2_kg`, `co2e_kg` | kg of each gas, and kg of CO₂e |
+| How it was made | `entry_mode` | `entered` (typed in) or `calculated` |
+| Where it comes from | `origin` | typed in only: the tool, advisor or report, in the person's words |
+| Method | `method_code`, `method_version` | calculated: whole farm, IPCC 2006 Tier 1, version 2; typed in: `entered`, 0 |
+| Factor book | `factor_set_id` | calculated only: which set of factors was used |
+| Warming factors | `gwp_set_code` | calculated only: AR6 (default) or AR5 |
+| What went in | `inputs` | calculated only: a copy of the climate, livestock and inputs it read |
+| Every line | `results` | calculated only: each formula with its numbers, shown on hover (ƒx) |
+| Totals | `ch4_kg`, `n2o_kg`, `co2_kg`, `co2e_kg` | kg of each gas, and kg of CO₂e; typed in, the total is given (in tonnes on screen) and a gas is 0 unless the person gave it |
 | Warnings | `warnings` | e.g. no IPCC digestion factor for poultry |
 | Replaces | `supersedes_id` | the previous estimate for that farm and year |
 | Notes, who and when | `notes`, `created_by`, `created_at` | |
@@ -371,7 +373,13 @@ Every child table also carries `organization_id` (and `producer_id` below the pr
 
 ## 3. How an estimate is made
 
-An advisor opens a farm, picks a year and presses Calculate. The database copies that year's records, runs them through the engine and stores the result.
+On a farm's Estimations tab, "Nouvelle estimation" offers two ways.
+
+**Typed in** (the way the dialog opens): the person has the result already, from another tool, an advisor or a report. They give the year and the total in tonnes of CO₂e; each gas, where the figure comes from and a note are optional. `public.create_entered_estimate` saves it as it is; nothing is calculated. It needs nothing else recorded on the farm, and several years can be typed one after the other.
+
+**Calculated**: the person picks a year that has livestock or inputs and presses Calculate. The database copies that year's records, runs them through the engine and stores the result. A year that has nothing yet is no dead end: its livestock and inputs are added from the same dialog, in their own dialogs opened over it, and the year is then ready to calculate.
+
+The rest of this section is about the calculation.
 
 ```mermaid
 flowchart LR
@@ -405,7 +413,7 @@ flowchart LR
     class FB,GWP,PREV ref
 ```
 
-- **One engine.** Calculate on a farm saves an estimate (`public.create_emission_estimate`). `public.preview_emission_estimate` runs the same engine (`private.compute_farm_emissions`) without saving anything; no screen calls it any more (the quick calculator was removed). A farm is humid climate unless its `farms.wet_climate` says otherwise (true by default; the app no longer offers the switch).
+- **One engine.** Calculate on a farm saves an estimate (`public.create_emission_estimate`); a typed-in estimate does not go through it (`public.create_entered_estimate`, migration `20261216100000_entered_estimates`). `public.preview_emission_estimate` runs the same engine (`private.compute_farm_emissions`) without saving anything; no screen calls it any more (the quick calculator was removed). A farm is humid climate unless its `farms.wet_climate` says otherwise (true by default; the app no longer offers the switch).
 - **Factors are data, not code.** They live in a versioned factor book (`emission_factor_sets.factors`), and each estimate records which book and which warming factors it used.
 - **Every line shows its working.** Each line keeps its numbers, so the app shows the formula with the farm's own values (ƒx).
 - **Gaps become warnings.** When IPCC has no factor (poultry digestion, for example), the line is skipped and the estimate says so.
@@ -547,7 +555,7 @@ There is no server of our own, so the database's rules are what keeps the data s
 - **The code can be switched off.** A switch in the database (`private.auth_settings.second_factor_required`) turns it off: the e-mail and password are then enough to sign in to the platform. Everything else stays: sessions still end on sign-out and after 6 days, and the roles are unchanged. The operators' console still asks for the code. Turning the switch back on asks everyone for the code again at once, with no new version of the app.
 
 - **Every row knows its organization.** A farm, an animal row or a document takes its organization and producer from its parent.
-- **Estimates come only from the engine.** Nobody can type, edit or delete one; a new calculation replaces the old one and keeps it.
+- **Estimates are added, never changed.** One is typed in or calculated, through its own function; the app can neither insert into the table nor edit or delete a row. A new estimate replaces the year's previous one and keeps it.
 - **Files are never overwritten.** A new upload becomes a new version, and the database checks that the file really sits in that document's folder.
 - **A file goes after its record, never before.** Nobody can delete a file that a document or one of its versions still points at; the record is deleted first, which the history shows, then its files. When a producer or a partner is deleted, those who manage the organization's producers (partners) can still remove the files left in their folder.
 - **People are invited by e-mail.** An admin adds a colleague or a partner's user, and the person receives a link to choose their own password; the same e-mail serves for a forgotten password. The link leads to the platform's own page and is only used up when the person presses its button, so a mail filter that opens links does not spend it. A temporary password remains for someone whose mail does not arrive.

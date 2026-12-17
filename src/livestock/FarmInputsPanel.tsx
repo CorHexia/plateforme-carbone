@@ -83,7 +83,8 @@ const nextFreeYear = (year: number, taken: Set<number>) => {
     return next;
 };
 
-const InputsDialog = ({
+/** Adds a year's inputs (or edits them). Also opened from the estimate dialog, to add a year on the spot. */
+export const InputsDialog = ({
     farmId,
     row,
     defaultYear,
