@@ -370,6 +370,10 @@ const FarmTabs = () => {
             <TabbedShowLayout.Tab label="app.tabs.program" path="program" icon={<ProgramIcon size={20} />} iconPosition="start">
                 <FarmProgramPanel />
             </TabbedShowLayout.Tab>
+            {/* The livrables about this farm (src/deliverables). */}
+            <TabbedShowLayout.Tab label="app.tabs.deliverables" path="deliverables" icon={<DeliverablesIcon size={20} />} iconPosition="start">
+                <RecordDeliverablesTab kind="farm" />
+            </TabbedShowLayout.Tab>
             {showsPractices && (
                 <TabbedShowLayout.Tab label="app.tabs.practices" path="practices" icon={<PracticesIcon size={20} />} iconPosition="start">
                     <FarmPracticesPanel />
@@ -383,10 +387,6 @@ const FarmTabs = () => {
             </TabbedShowLayout.Tab>
             <TabbedShowLayout.Tab label="app.tabs.estimates" path="estimates" icon={<EmissionsIcon size={20} />} iconPosition="start">
                 <EstimatesPanel />
-            </TabbedShowLayout.Tab>
-            {/* The livrables about this farm (src/deliverables). */}
-            <TabbedShowLayout.Tab label="app.tabs.deliverables" path="deliverables" icon={<DeliverablesIcon size={20} />} iconPosition="start">
-                <RecordDeliverablesTab kind="farm" />
             </TabbedShowLayout.Tab>
             <TabbedShowLayout.Tab label="app.tabs.documents" path="documents" icon={<DocumentsIcon size={20} />} iconPosition="start">
                 <DocumentsTab of="farm" />
